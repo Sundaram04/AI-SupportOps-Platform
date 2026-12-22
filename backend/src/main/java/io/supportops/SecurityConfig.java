@@ -27,6 +27,23 @@ class SecurityConfig {
     static final List<String> ROLES = List.of("ADMIN","SUPPORT","REQUESTER","TESTER","RELEASE","AUDITOR");
     final Map<String,String> roles = new LinkedHashMap<>();
 
+    // Validate the same account syntax at preflight and when building the login service.
+    // Keep hash values out of exceptions and out of the session's identity directory.
+    static void parseAccounts(String value,boolean prod,java.util.function.Consumer<String[]> register){
+        var names=new HashSet<String>();
+        boolean admin=false;
+        for(String spec:value.split(",",-1)){
+            String[] fields=spec.trim().split(":",3);
+            if(fields.length!=3 || !fields[0].matches("[a-z0-9._-]{1,40}") || !names.add(fields[0])
+                    || !ROLES.contains(fields[1]) || !fields[2].matches("\\$2[aby]\\$(0[4-9]|[12][0-9]|3[01])\\$[./A-Za-z0-9]{53}")
+                    || prod && Integer.parseInt(fields[2].substring(4,6))<12)
+                throw new IllegalStateException("Check SUPPORT_ACCOUNTS names, roles and bcrypt hashes. Production requires cost 12 or higher.");
+            admin|=fields[1].equals("ADMIN");
+            register.accept(fields);
+        }
+        if(!admin)throw new IllegalStateException("One administrator is required");
+    }
+
     @Bean
     UserDetailsService users(@Value("${server.address}") String address, @Value("${support.live}") boolean live,
                              @Value("${support.bridge}") String bridge, @Value("${support.repo-allow}") String repos) {
@@ -42,15 +59,10 @@ class SecurityConfig {
                 roles.put(name,role);
             }
         } else {
-            for (String spec : accounts.split(",")) {
-                String[] fields=spec.trim().split(":",3);
-                if (fields.length!=3 || !fields[0].matches("[a-z0-9._-]{1,40}") || !ROLES.contains(fields[1])
-                    || !fields[2].startsWith("$2") || fields[2].length()!=60)
-                    throw new IllegalStateException("Configure SUPPORT_ACCOUNTS as username:ROLE:bcryptHash entries.");
+            parseAccounts(accounts,false,fields->{
                 users.createUser(User.withUsername(fields[0]).password("{bcrypt}"+fields[2]).roles(fields[1]).build());
                 roles.put(fields[0],fields[1]);
-            }
-            if (!roles.containsValue("ADMIN")) throw new IllegalStateException("One administrator is required");
+            });
         }
         return users;
     }

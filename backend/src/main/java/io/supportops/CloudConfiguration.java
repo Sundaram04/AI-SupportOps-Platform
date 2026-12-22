@@ -20,12 +20,14 @@ class CloudConfiguration {
         for(String key:List.of("DB_URL","DB_USER","DB_PASSWORD","SUPPORT_ACCOUNTS")){
             if(env.getProperty(key,"").isBlank())throw new IllegalStateException("Missing required setting "+key);
         }
+        SecurityConfig.parseAccounts(env.getRequiredProperty("support.accounts"),true,ignored->{});
         String url=env.getRequiredProperty("DB_URL");
         if(!url.matches("jdbc:postgresql://[a-zA-Z0-9.-]+(?::[0-9]{1,5})?/[a-zA-Z0-9_-]+")
             || !env.getRequiredProperty("spring.datasource.url").equals(url+
                  "?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory&connectTimeout=10&socketTimeout=45")
             || env.containsProperty("spring.flyway.url") || !"never".equals(env.getProperty("spring.sql.init.mode"))
             || !env.getProperty("spring.flyway.enabled",Boolean.class,false)
+            || !env.getProperty("spring.flyway.validate-on-migrate",Boolean.class,false)
             || !env.getProperty("spring.flyway.clean-disabled",Boolean.class,false)
             || env.getProperty("spring.flyway.baseline-on-migrate",Boolean.class,true))
             throw new IllegalStateException("Use the dedicated PostgreSQL JDBC URL without credentials or parameters and keep migration safeguards enabled.");
@@ -36,7 +38,9 @@ class CloudConfiguration {
                                 "SUPPORT_REPOSITORIES","SUPPORT_EVENT_KEYS","GITHUB_READ_TOKEN")){
             if(!env.getProperty(key,"").isBlank())throw new IllegalStateException("External integrations are disabled: "+key);
         }
-        if(!env.getProperty("server.servlet.session.cookie.secure",Boolean.class,false))
+        if(!env.getProperty("server.servlet.session.cookie.secure",Boolean.class,false)
+            || !env.getProperty("server.servlet.session.cookie.http-only",Boolean.class,false)
+            || !"strict".equalsIgnoreCase(env.getProperty("server.servlet.session.cookie.same-site")))
             throw new IllegalStateException("Secure cookies are mandatory.");
         String model=env.getRequiredProperty("support.model");
         if(!model.equals(env.getRequiredProperty("spring.ai.model.chat")) ||
