@@ -113,3 +113,9 @@ npm.cmd test
 - [Operations guide](OPERATIONS.md) explains the event and pipeline contracts, configuration, limits and remaining production checks.
 
 The existing GitHub projects are reference material only. Both original repository names are blocked from the runtime indexer. This project has no GitHub write integration and requires no edits to the references.
+
+## License
+
+Copyright (c) 2026 Sundaram Pandey
+
+AI-SupportOps-Platform is licensed under the [Apache License, Version 2.0](LICENSE).
