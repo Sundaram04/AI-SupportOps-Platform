@@ -1,26 +1,46 @@
 # AI SupportOps Platform
 
-For the public pilot, see the [deployment audit](DEPLOYMENT-AUDIT.md) and [Render and Neon guide](DEPLOYMENT.md). The cloud profile serves the UI and API from one Java 21 process. Local credentials and Harbor fixtures stay on this PC.
+**[Open live demo](https://ai-supportops-platform.onrender.com/)** · [Preview the workflow](#workflow-preview) · [Run locally](#start-on-windows) · [Deployment guide](DEPLOYMENT.md)
 
-Raise a ticket, investigate the affected service, review a proposed fix and track it through DEV and production approval. The application covers public cloud, private cloud, DevOps, development and production support. Its React workspace uses the local Azure-DevOps-Research navigation and layout as a design reference.
+AI SupportOps helps teams investigate incidents across public cloud, private cloud, DevOps, development and production support. A requester opens a ticket, support reviews the proposed fix, and separate reviewers approve DEV testing and release. After three unsuccessful proposals, the platform prepares a handoff with the evidence, attempted fixes and team contacts.
 
-**H2 demo.** The default application runs on loopback with synthetic incidents and local playbooks. DEV checks run on isolated configuration fixtures. Production, health checks and rollback are simulated. No credentials, repositories or cloud accounts are needed to try it.
+## Live demo
 
-[Workflow guide](Doc/12_Interactive_Reference/index.html) · [Flowcharts and playbook](Doc/09_Workflows/Resolution_playbook.pdf) · [Connected setup](OPERATIONS.md) · [Design documents](Doc/README.md)
+[Launch SupportOps](https://ai-supportops-platform.onrender.com/) · [Open Harbor Checkout](https://ai-supportops-platform.onrender.com/?project=8b743cb6-642) · [Check service health](https://ai-supportops-platform.onrender.com/healthz)
 
-## Harbor Checkout with Gemini
+**Sign-in required.** The hosted pilot uses individual accounts. Local demo logins work only on your machine. If you don't have an account, [preview the screens below](#workflow-preview) or [try all six roles locally](#start-on-windows). The first visit after idle time can take a minute or more while [Render wakes the service](https://render.com/docs/free).
 
-Open [Harbor Checkout](http://127.0.0.1:8096/?project=harbor-checkout) on the configured pilot PC. Select `pilot.requester` in [Pilot-Logins.cmd](Pilot-Logins.cmd) and in the sign-in screen. Open **INC-1042** or create a fresh **Checkout 503** scenario. Follow the prompts to change roles with the same ticket open.
+### Try the Harbor Checkout incident
 
-Only Harbor Checkout can send ticket information to Gemini on this pilot. Use synthetic data. DEV, release and rollback run on an in-memory fixture. The [pilot instructions](PILOT.md) cover setup, role transitions and key replacement.
+1. Sign in to **Harbor Checkout - Cloud Demo** and open **Tickets → INC-1042**.
+2. In **Details**, investigate why the DEV checkout gateway returns HTTP 503. Its readiness check points to `/obsolete`, which returns 404, while `/readyz` returns 200.
+3. Open **Solution** to review the saved Gemini advice, test plan, risks and rollback steps. Use **History** to follow the ticket activity.
 
-## Local PostgreSQL instance
+The hosted pilot uses Gemini through Spring AI and stores tickets and responses in Neon PostgreSQL. Use synthetic data only. Repository scanning, external pipeline execution and live releases are disabled on this deployment.
 
-The [separate PostgreSQL pilot](PILOT.md) uses six password-protected accounts on [port 8096](http://127.0.0.1:8096/). Open the [production readiness checklist](PRODUCTION-READINESS.md) for provider access requirements and launch blockers. The instructions below are for the original H2 demo.
+## Workflow preview
+
+These screenshots come from the [local integration test](testing/README.md) with synthetic tickets and a simulated release. Select an image to see the full screen.
+
+| Support reviews the proposed fix | A tester verifies the DEV result |
+| --- | --- |
+| [![Proposed change from /obsolete to /readyz with a test plan and rollback steps](testing/reports/01-proposal.png)](testing/reports/01-proposal.png) | [![DEV run reproduces the 503 and checks that checkout and a control both return 200 after the fix](testing/reports/02-dev.png)](testing/reports/02-dev.png) |
+
+[Simulated release](testing/reports/03-release.png) · [Mobile view](testing/reports/04-mobile.png) · [Human handoff after three attempts](testing/reports/05-handoff.png) · [Flowcharts and playbook](Doc/09_Workflows/Resolution_playbook.pdf)
+
+## How it runs
+
+Spring Boot on Java 21 serves the React and TypeScript UI and API from one Docker service on Render. Spring AI calls Gemini from the server. Flyway manages the PostgreSQL schema. See the [architecture and deployment guide](DEPLOYMENT.md), [deployment audit](DEPLOYMENT-AUDIT.md) and [production readiness checklist](PRODUCTION-READINESS.md).
+
+| Environment | Access | What you can try |
+| --- | --- | --- |
+| [Hosted pilot](https://ai-supportops-platform.onrender.com/) | Named cloud account | Ticket intake, Gemini advice, saved history and PostgreSQL persistence |
+| [Local H2 demo](#start-on-windows) | Six built-in roles on port 8092 | Full approval workflow with local playbooks, isolated DEV checks and simulated release and rollback. No API key required. |
+| [Local Harbor Checkout](PILOT.md) | Six password-protected accounts on port 8096 | Separate PostgreSQL database, optional Gemini calls and a simulated checkout service |
 
 ## Start on Windows
 
-Open PowerShell in `AI-SupportOps-Platform` and run the launcher.
+To start the **local H2 demo**, open PowerShell in `AI-SupportOps-Platform` and run the launcher.
 
 ```powershell
 .\Start-SupportOps.ps1
@@ -48,7 +68,7 @@ java -jar .\target\supportops-0.1.0.jar
 
 For UI development, run `npm.cmd run dev` from `frontend` in a second terminal. Vite serves the UI on 5173 and proxies `/api` to 8092. All commands and data paths belong to this project.
 
-## Try the full workflow
+## Try the full workflow locally
 
 1. As **requester**, create a P2 ticket for **Reporting API** in **Production**. Try the title `PDF export returns 503` and describe which requests fail.
 2. Select **Suggest solution**. If the problem remains, select **Still affected** and describe the result. The advice used attempt 1.
@@ -72,6 +92,12 @@ Allow a few seconds for background jobs and screen refreshes. **INC-1042** is a 
 
 A proposal consumes one of three slots when offered. A rejection or failure keeps the slot. Testing, approval and rollback do not consume additional attempts. Successful attempt 3 can close normally. One advice step and two change fixtures are available in the local playbooks. The workflow escalates early if no distinct remedy is available. The application prepares a handoff for the user and tracks acknowledgement in the UI. It sends no external messages.
 
+## Local Harbor Checkout with Gemini
+
+On a configured Windows pilot, open [Harbor Checkout](http://127.0.0.1:8096/?project=harbor-checkout). Select `pilot.requester` in [Pilot-Logins.cmd](Pilot-Logins.cmd) and on the sign-in screen. Open the local **INC-1042** or create a fresh **Checkout 503** scenario. Follow the prompts to change roles with the same ticket open.
+
+The local and hosted projects have separate accounts and data, even when ticket numbers match. Only Harbor Checkout can send ticket information to Gemini on the local pilot. Use synthetic data. DEV, release and rollback run on an in-memory fixture. The [pilot instructions](PILOT.md) cover setup, role transitions and key replacement.
+
 ## Implementation by delivery stage
 
 | Stage | Working implementation | Boundary |
@@ -86,7 +112,7 @@ A proposal consumes one of three slots when offered. A rejection or failure keep
 
 ## End-to-end testing project
 
-Open the [interactive test report](testing/reports/index.html) to view the local and live model results, browser screenshots and artifact checks. The [testing guide](testing/README.md) explains the checkout scenario, approval and rollback tests, PostgreSQL persistence, separate live Gemini run and how to reproduce them. The automated release target is a loopback simulator.
+Review the [local integration results](testing/reports/offline.json) and [live Gemini test results](testing/reports/gemini.json) on GitHub. For the interactive report, open [testing/reports/index.html](testing/reports/index.html) in a browser after cloning the repository. The [testing guide](testing/README.md) explains the checkout scenario, approval and rollback tests, PostgreSQL persistence, separate live Gemini run and how to reproduce them. The automated release target is a loopback simulator.
 
 ## Verification
 
@@ -108,9 +134,11 @@ npm.cmd test
 
 ## Project map
 
+- [Design documents](Doc/README.md) include the [offline workflow guide](Doc/12_Interactive_Reference/index.html), architecture and screen references. The React workspace uses Azure-DevOps-Research as a design reference.
 - [Java 21 and Spring Boot API](backend/src/main/java/io/supportops) contains the workflow, model adapter, learning, indexing, provider ingestion, security and job worker.
 - [React and TypeScript UI](frontend/src) contains the workspace, queue, ticket detail, approvals and project views.
 - [SQL schema](backend/src/main/resources/schema.sql) and [server defaults](backend/src/main/resources/application.properties) support local H2 and a separately configured PostgreSQL database.
+- [Render Blueprint](render.yaml), [Dockerfile](Dockerfile), [production profile](backend/src/main/resources/application-prod.properties) and [Flyway migrations](backend/src/main/resources/db/migration) define the hosted deployment.
 - [Implementation tests](backend/src/test/java/io/supportops) and [HTTP tests](frontend/test/workflow.test.mjs) cover the automated scenarios. The earlier [acceptance workbook](Doc/04_Organisation_Settings/Routing_and_acceptance.xlsx) is a separate manual test plan.
 - [Operations guide](OPERATIONS.md) explains the event and pipeline contracts, configuration, limits and remaining production checks.
 
