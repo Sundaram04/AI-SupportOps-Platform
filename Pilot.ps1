@@ -110,9 +110,27 @@ if ($Action -eq 'Initialize') { Initialize-PilotVault; return }
 $vault=Read-PilotVault
 
 $geminiFile=Join-Path $directory 'harbor-gemini.dpapi'
-function Read-HarborModelKey {
-    $secret=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($geminiFile),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+function Read-HarborModelKey([string]$Path=$geminiFile) {
+    $secret=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($Path),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
     try {return [Text.Encoding]::UTF8.GetString($secret)} finally {[Array]::Clear($secret,0,$secret.Length)}
+}
+function Save-HarborModelKey([string]$Value) {
+    $pending=Join-Path $directory ([guid]::NewGuid().ToString('N')+'.dpapi')
+    $raw=[Text.Encoding]::UTF8.GetBytes($Value)
+    try {
+        $blob=[Security.Cryptography.ProtectedData]::Protect($raw,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+        [IO.File]::WriteAllBytes($pending,$blob)
+        if ((Read-HarborModelKey -Path $pending) -cne $Value) {throw 'Encrypted credential verification failed.'}
+        if (Test-Path -LiteralPath $geminiFile -PathType Leaf) {
+            # PowerShell converts $null to an empty path for File.Replace's string parameter.
+            [IO.File]::Replace($pending,$geminiFile,[NullString]::Value)
+        } else {
+            [IO.File]::Move($pending,$geminiFile)
+        }
+    } finally {
+        [Array]::Clear($raw,0,$raw.Length)
+        if ([IO.File]::Exists($pending)) { [IO.File]::Delete($pending) }
+    }
 }
 if ($Action -eq 'SetGemini') {
     if([Console]::IsInputRedirected){throw 'Run this action in a private terminal.'}
@@ -129,14 +147,7 @@ if ($Action -eq 'SetGemini') {
         } catch {throw 'Gemini rejected the catalog check or Google could not be reached. Existing settings were preserved.'}
         finally {$ProgressPreference=$oldProgress}
         if ($usable.Count -eq 0) {throw 'The configured model is unavailable for this account.'}
-        $raw=[Text.Encoding]::UTF8.GetBytes($credentialValue)
-        try {
-            $blob=[Security.Cryptography.ProtectedData]::Protect($raw,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
-            $pending=Join-Path $directory ([guid]::NewGuid().ToString('N')+'.dpapi')
-            [IO.File]::WriteAllBytes($pending,$blob)
-            if (Test-Path -LiteralPath $geminiFile) { [IO.File]::Replace($pending,$geminiFile,$null) }
-            else { [IO.File]::Move($pending,$geminiFile) }
-        } finally { [Array]::Clear($raw,0,$raw.Length) }
+        Save-HarborModelKey -Value $credentialValue
         if ((Read-HarborModelKey) -cne $credentialValue){throw 'Encrypted credential verification failed.'}
         Write-Output 'Gemini model access verified. Encrypted key saved for Harbor Checkout. Restart the pilot to apply.'
     } finally { $secret.Dispose(); $credentials=$null; $credentialValue=$null }

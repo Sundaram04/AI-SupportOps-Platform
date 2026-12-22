@@ -25,7 +25,9 @@ If the app was open before the update, reload it and sign back in. Starting anot
 
 Gemini 3.5 Flash-Lite processes selected incident information, notes and supporting evidence for Harbor Checkout when a user requests a suggestion or change. Use invented data only. Provider billing can apply. The default limit is three model calls per ticket. The separate **Local operations** project stays on local playbooks. A ticket marked **Production** in Harbor still uses the simulator. No cloud resources or GitHub repositories are connected to it.
 
-The following PowerShell commands run from the project root. **Credentials** opens the password picker. **SetGemini** checks a new key with Google's model catalog and encrypts it for the current Windows user. **Restart** restarts only the pilot app on port 8096, preserving PostgreSQL. Use the last two commands together when setting up or replacing a key.
+To update the Gemini key from File Explorer, double-click [Pilot-SetGemini.cmd](Pilot-SetGemini.cmd) under the Windows account that created the pilot. Enter the key at the masked prompt and press Enter. After the save succeeds, choose **Y** to restart the app now or **N** to restart later. Restarting signs users out. Keep the window open while the pilot runs. If an earlier attempt failed with a `Replace` path error, run this launcher again. Leave the encrypted files in the pilot folder untouched.
+
+Alternatively, run the following PowerShell commands from the project root. **Credentials** opens the password picker. **SetGemini** checks a new key with Google's model catalog and encrypts it for the current Windows user. **Restart** restarts only the pilot app on port 8096, preserving PostgreSQL. Use the last two commands together when setting up or replacing a key.
 
 ```powershell
 .\Pilot.ps1 -Action Credentials -Account pilot.requester
