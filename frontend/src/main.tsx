@@ -16,6 +16,7 @@ const routes=[
 const names:Record<string,string>={Audit:'Audit log',Settings:'Project settings',Knowledge:'Knowledge base',Agents:'AI agents'}
 const demoRoles:Record<string,string>={support:'Investigate and prepare fixes',requester:'Report and confirm issues',tester:'Approve and validate DEV',release:'Approve production or rollback',admin:'Manage projects and routes',auditor:'Inspect activity'}
 const brand=<div className="brand"><img width={29} height={29} src="/mark.svg" alt=""/>SupportOps</div>
+const localBuild=import.meta.env.MODE!=='cloud'
 function App(){
  const [user,setUser]=useState<Session>(),[projects,setProjects]=useState<{id:string;name:string}[]>([]),[id,setId]=useState(''),[view,setView]=useState<View>()
  const [page,setPage]=useState('Tickets'),[number,setNumber]=useState<number>(),[modal,setModal]=useState(''),[filter,setFilter]=useState('')
@@ -35,7 +36,7 @@ function App(){
  }
  async function load(login?:Session){
    let s=login||await session()
-   if(!s.username&&s.demo&&!sessionStorage.getItem('ops.logout'))s=await signIn('support','local-demo')
+   if(localBuild&&!s.username&&s.demo&&!sessionStorage.getItem('ops.logout'))s=await signIn('support','local-demo')
    setUser(s)
    if(!s.username){setId('');setView(undefined);return}
    const all=await api('projects');setProjects(all)
@@ -93,7 +94,7 @@ function App(){
  if(!user.username)return <main className="login">{brand}<form className="panel" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);login(String(f.get('username')),String(f.get('password')))}}><h1>{user.harbor?'Pilot sign in':'Sign in'}</h1>
  {user.harbor?<><small>Harbor Checkout · PostgreSQL pilot</small><label>Username<select name="username" autoComplete="username" value={loginUser} onChange={e=>setLoginUser(e.target.value)}>{harborUsers.map(u=><option key={u}>{u}</option>)}</select></label></>:<label>Username<input required name="username" autoComplete="username"/></label>}<label>Password<input name="password" type="password" required autoComplete="current-password"/></label><button className="primary" disabled={busy}>Sign in</button>
  {user.harbor&&<details className="harborHelp"><summary>Find my pilot password</summary><p>Open Pilot-Logins.cmd in AI-SupportOps-Platform and select your account, or run this command from the project folder.</p><code>.\Pilot.ps1 -Action Credentials -Account {loginUser}</code></details>}
- {user.demo&&<button type="button" onClick={()=>login('support','local-demo')}>Open local demo</button>}</form>{notice}</main>
+ {localBuild&&user.demo&&<button type="button" onClick={()=>login('support','local-demo')}>Open local demo</button>}</form>{notice}</main>
  return <div className={'app '+(collapsed?'collapsed ':'')+(mobile?'mobileOpen':'')}>
  <header><button className="icon mobileOnly" aria-label="Open navigation" onClick={()=>setMobile(!mobile)}><Menu/></button>{brand}
  <div className="breadcrumb"><span>{user.org}</span><ChevronRight/><button className="bare" onClick={()=>setModal('projects')}>{view?.project.name||'Select project'}<ChevronDown/></button><ChevronRight/><span>{number?'INC-'+number:names[page]||page}</span></div>
@@ -112,7 +113,7 @@ function App(){
  {modal==='projects'&&<Dialog title="Projects" close={()=>setModal('')}>{projects.map(p=><button className="compact" key={p.id} onClick={()=>{changeProject(p.id);refresh(p.id)}}><span>{p.name}<small>{p.id}</small></span><ChevronRight/></button>)}
  {user.role==='ADMIN'&&<form onSubmit={e=>{e.preventDefault();const name=new FormData(e.currentTarget).get('name');perform(async()=>{const value=await api('projects',{name});setProjects(await api('projects'));changeProject(value.id);await refresh(value.id);go('Settings')})}}><label>New project<input required maxLength={80} name="name"/></label><button className="primary" disabled={busy}><Plus/>Create project</button></form>}</Dialog>}
  {modal==='account'&&<Dialog title={user.demo?'Switch demo role':'Account'} close={()=>setModal('')}>
- <p>Signed in as {user.username} · {user.role}</p>{user.demo&&Object.entries(demoRoles).map(([role,detail])=><button key={role} className="compact" disabled={busy||user.username===role} onClick={()=>login(role,'local-demo')}><Avatar name={role}/><span>{pretty(role)}<small>{detail}</small></span><ChevronRight/></button>)}
+ <p>Signed in as {user.username} · {user.role}</p>{localBuild&&user.demo&&Object.entries(demoRoles).map(([role,detail])=><button key={role} className="compact" disabled={busy||user.username===role} onClick={()=>login(role,'local-demo')}><Avatar name={role}/><span>{pretty(role)}<small>{detail}</small></span><ChevronRight/></button>)}
  <button className="logout" onClick={()=>perform(async()=>{await api('logout',{});sessionStorage.setItem('ops.logout','1');setModal('');go('Tickets');setProjects([]);await load()})}><LogOut/>Sign out</button></Dialog>}
  {modal==='help'&&<Dialog title="How to resolve a ticket" close={()=>setModal('')}><ol><li>Open a ticket, review the investigation and request a suggestion.</li><li>If the user is still affected, Support can prepare a change. The first suggestion counts toward the three-solution limit.</li><li>A Tester approves DEV, then records the manual validation. A separate Release reviewer approves a production change.</li><li>After three failures, share the initial findings with the verified recipient. Support can accept and record a human fix.</li><li>Confirm recovery. A second reviewer can publish the lesson for compatible cases.</li></ol>{user.demo&&<div className="notice">Switch roles from the account menu. DEV uses local test fixtures. Releases and rollback are simulated.</div>}</Dialog>}
  {notice}{busy&&<div className="loading" aria-label="Saving" role="progressbar"/>}</div>

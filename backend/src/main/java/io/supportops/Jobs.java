@@ -13,7 +13,7 @@ class Jobs {
     final SecurityConfig accounts;
     Jobs(Store store, Workflow workflow,Integrations integrations,SecurityConfig accounts){this.accounts=accounts;this.store=store;this.workflow=workflow;this.integrations=integrations;}
 
-    @Scheduled(initialDelay=3500,fixedDelay=2500)
+    @Scheduled(initialDelay=3500,fixedDelayString="${support.job-delay:2500}")
     void process(){
         for(String id:store.ids()){
             Project snapshot=store.get(id,false);

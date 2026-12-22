@@ -10,6 +10,11 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.filter.OncePerRequestFilter;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
 
 @Configuration
 @RestController
@@ -18,6 +23,7 @@ class SecurityConfig {
     @Value("${support.harbor:false}") boolean harbor;
     @Value("${support.org}") String org;
     @Value("${support.accounts}") String accounts;
+
     static final List<String> ROLES = List.of("ADMIN","SUPPORT","REQUESTER","TESTER","RELEASE","AUDITOR");
     final Map<String,String> roles = new LinkedHashMap<>();
 
@@ -50,9 +56,13 @@ class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain security(HttpSecurity http) throws Exception {
+    SecurityFilterChain security(HttpSecurity http,org.springframework.core.env.Environment env) throws Exception {
+        if(env.matchesProfiles("prod")){
+            http.addFilterBefore(new LoginLimit(),UsernamePasswordAuthenticationFilter.class);
+            http.authorizeHttpRequests(r->r.requestMatchers("/api/inbound/*").denyAll());
+        }
         return http.csrf(c->c.ignoringRequestMatchers("/api/inbound/*"))
-            .authorizeHttpRequests(r->r.requestMatchers("/api/session","/api/login","/api/inbound/*").permitAll()
+            .authorizeHttpRequests(r->r.requestMatchers("/healthz","/api/session","/api/login","/api/inbound/*").permitAll()
                 .requestMatchers("/api/**").authenticated().anyRequest().permitAll())
             .formLogin(f->f.loginProcessingUrl("/api/login")
                 .successHandler((req,res,auth)->res.setStatus(204))
@@ -61,6 +71,26 @@ class SecurityConfig {
             .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->res.sendError(401)))
             .headers(h->h.contentSecurityPolicy(c->c.policyDirectives("default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'")))
             .build();
+    }
+
+    // Single small instance. Bound total bcrypt work without trusting client-supplied proxy headers.
+    static final class LoginLimit extends OncePerRequestFilter {
+        private long window=System.nanoTime();
+        private int used;
+        synchronized boolean allow(long now){
+            if(now-window>=60_000_000_000L){window=now;used=0;}
+            return ++used<=40;
+        }
+        @Override
+        protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain)
+                throws IOException,ServletException {
+            if("POST".equals(req.getMethod()) && "/api/login".equals(req.getServletPath()) && !allow(System.nanoTime())){
+                res.setHeader("Retry-After","60");
+                res.setStatus(429);
+                return;
+            }
+            chain.doFilter(req,res);
+        }
     }
 
     @GetMapping("/api/session")

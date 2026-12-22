@@ -101,7 +101,9 @@ class Workflow {
                 if(!note.isBlank())t.notes.add(new Note(who.name(),note,now()));
                 if(!integrations.demo && d.action().equals("change") && (!p.modelAccess || !ai.enabled(p))){handoff(p,t,"A reviewed change needs Gemini or a human engineer");break;}
                 ai.diagnose(t,s,integrations.context(p,t));
-                Attempt candidate=ai.propose(p,t,who,d.action().equals("change"));
+                Attempt candidate;
+                try { candidate=ai.propose(p,t,who,d.action().equals("change")); }
+                catch(Intelligence.ProviderFailure failure){handoff(p,t,failure.getMessage());break;}
                 if(candidate==null){handoff(p,t,"No distinct, validated remedy available");break;}
                 t.verifiedBy="";t.attempts.add(candidate);t.status=candidate.kind.equals("Advice")?"Advice offered":"DEV review";
             }

@@ -53,6 +53,19 @@ class Intelligence {
         };
     }
     record Output(String hypothesis,String action,String diff,String test,String risk,String rollback){}
+    static final class ProviderFailure extends RuntimeException {
+        ProviderFailure(String reason){super(reason);}
+    }
+    static String failureReason(Throwable failure){
+        for(Throwable current=failure;current!=null;current=current.getCause()){
+            if(current instanceof com.google.genai.errors.ApiException api && api.code()==429 ||
+               current instanceof org.springframework.web.client.RestClientResponseException http && http.getStatusCode().value()==429)
+                return "Gemini request limit reached. Ask support to review the project quota.";
+            if(current instanceof TimeoutException || current instanceof java.net.SocketTimeoutException)
+                return "Gemini timed out. No remedy was applied.";
+        }
+        return "Gemini was unavailable or returned an invalid proposal. No remedy was applied.";
+    }
     Attempt propose(Project p,Ticket t,Actor actor,boolean change){
         int n=t.attempts.size()+1;
         var a=new Attempt();a.number=n;a.kind=change?"Change":"Advice";a.createdAt=now();a.author=actor.name();a.source=t.release;
@@ -61,7 +74,7 @@ class Intelligence {
         a.test=book[3];a.risk="Check for regressions in other consumers of "+t.service+".";
         a.rollback="Stop rollout and restore the last verified artifact and configuration for "+t.service+".";
         if(p.modelAccess && enabled(p)){
-            if(t.modelCalls>=p.modelLimit)return null;
+            if(t.modelCalls>=p.modelLimit)throw new ProviderFailure("The model call budget for this ticket is exhausted.");
             t.modelCalls++;
             try{
                 var chat=models.getObject();
@@ -88,7 +101,8 @@ class Intelligence {
                 // Provider messages may include prompts, URLs or keys. Report only the exception type.
                 System.getLogger(Intelligence.class.getName()).log(System.Logger.Level.WARNING,
                     "Model proposal rejected: {0}",cause.getClass().getSimpleName());
-                return null;
+                if(ex instanceof InterruptedException)Thread.currentThread().interrupt();
+                throw new ProviderFailure(failureReason(ex));
             }
         }else{
             a.model="Local playbook";

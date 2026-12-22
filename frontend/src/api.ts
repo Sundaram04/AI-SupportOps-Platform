@@ -10,7 +10,7 @@ export async function api(path:string,payload?:unknown){
  const raw=await response.text()
  let data
  try{data=raw?JSON.parse(raw):undefined}catch{throw Error('Unexpected server response. Check the API connection.')}
- if(!response.ok)throw Error(data?.message||({401:'Sign in again to continue.',403:'Access denied or session expired. Refresh to sign in again.'} as Record<number,string>)[response.status]||'Request failed. Check the form and try again.')
+ if(!response.ok)throw Error(data?.message||({401:'Sign in again to continue.',403:'Access denied or session expired. Refresh to sign in again.',429:'Too many attempts. Wait one minute before trying again.'} as Record<number,string>)[response.status]||'Request failed. Check the form and try again.')
  return data
 }
 export async function session():Promise<Session>{
