@@ -1,5 +1,7 @@
 # Connected pilot guide
 
+For Render use the [prod profile and cloud deployment guide](DEPLOYMENT.md). The standalone settings below also support separately authorized integrations. The Render profile rejects external operations, repository scanning and live releases.
+
 For this PC, use the [local PostgreSQL guide](PILOT.md). Review the [production readiness checklist](PRODUCTION-READINESS.md) before enabling external integrations. The local pilot ignores inherited provider credentials and uses its own encrypted Gemini key for Harbor Checkout only.
 
 Start with the [local workflow](README.md). Use a separately authorised, non-production service and synthetic telemetry to exercise the integration contracts. The application includes the client for an operations bridge. Your organisation supplies the trusted bridge, DEV runner and deployment pipeline. No cloud, source control, messaging or model credential is bundled.
@@ -15,7 +17,7 @@ Pass settings through a protected service environment. The launcher reads inheri
 | `SUPPORT_ORG` | Organisation label. Operate separate instances for distinct organisational trust boundaries. |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | Use a dedicated PostgreSQL database in connected mode, e.g. `jdbc:postgresql://db.example.invalid:5432/supportops`. The application initialises its schema on startup. H2 under OneDrive is for synthetic local data only. |
 | `SUPPORT_ACCOUNTS` | Comma-separated `username:ROLE:bcryptHash` entries. Use lowercase account IDs, a 60-character bcrypt hash without a prefix wrapper and at least one `ADMIN`. Roles are `ADMIN`, `REQUESTER`, `SUPPORT`, `TESTER`, `RELEASE` or `AUDITOR`. Accounts load at startup. |
-| `SUPPORT_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL` | Defaults to `none`. For an approved project use `google-genai`, a provisioned API key and an available model ID. The configured default `gemini-2.5-flash` is [deprecated](https://ai.google.dev/gemini-api/docs/deprecations). Specify an approved current model explicitly. Enable project access separately. [Spring AI integration](https://docs.spring.io/spring-ai/reference/integrations/models/google-genai/chat.html) |
+| `SUPPORT_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL` | Model access defaults to `none`. For an approved project use `google-genai`, a provisioned key and an available model ID. The configured model name defaults to `gemini-3.5-flash-lite`. Specify it explicitly in prod and enable access separately per project. [Spring AI integration](https://docs.spring.io/spring-ai/reference/integrations/models/google-genai/chat.html) |
 | `SUPPORT_REPOSITORIES`, `GITHUB_READ_TOKEN` | Comma-separated `projectId=owner/repository` pairs and a token restricted to repository content reads. Match casing exactly. No token is required for permitted public sources. |
 | `SCAN_INTERVAL_MS` | Delay after the full refresh finishes. Default 300000 ms. |
 | `SUPPORT_EVENT_KEYS` | JSON mapping for the authenticated inbound endpoints below. Disabled in demo. |

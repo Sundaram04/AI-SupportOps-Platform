@@ -1,5 +1,7 @@
 # AI SupportOps Platform
 
+For the public pilot, see the [deployment audit](DEPLOYMENT-AUDIT.md) and [Render and Neon guide](DEPLOYMENT.md). The cloud profile serves the UI and API from one Java 21 process. Local credentials and Harbor fixtures stay on this PC.
+
 Raise a ticket, investigate the affected service, review a proposed fix and track it through DEV and production approval. The application covers public cloud, private cloud, DevOps, development and production support. Its React workspace uses the local Azure-DevOps-Research navigation and layout as a design reference.
 
 **H2 demo.** The default application runs on loopback with synthetic incidents and local playbooks. DEV checks run on isolated configuration fixtures. Production, health checks and rollback are simulated. No credentials, repositories or cloud accounts are needed to try it.
