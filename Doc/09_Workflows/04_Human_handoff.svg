@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" role="img"><title>Human handoff and acknowledgement</title><desc>The requester receives a verified contact and a concise record of the investigation. Support retains ownership until acceptance.</desc>
+<rect x="0" y="0" width="1060" height="820" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<rect x="0" y="0" width="1060" height="8" rx="0" fill="#0064AF" stroke="none" stroke-width="1.4"/>
+<text x="44" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#132E4A" text-anchor="start">SUPPORTOPS</text>
+<text x="190" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">WORKFLOW 04</text>
+<text x="1016" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="end">DESIGN PROPOSAL     /     V1</text>
+<text x="44" y="91" font-family="Segoe UI,Arial,sans-serif" font-size="35" font-weight="700" fill="#132E4A" text-anchor="start">Human handoff and acknowledgement</text>
+<text x="44" y="123" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#445F77" text-anchor="start">The requester receives a verified contact and a concise record of the investigation. Support retains ownership until acceptance.</text>
+<polyline points="44,145 1016,145" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<rect x="51.0" y="176.0" width="268" height="78" rx="9" fill="#FDEDE8" stroke="#A03329" stroke-width="1.4"/>
+<text x="185" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#A03329" text-anchor="middle">Stop AI fixes</text>
+<text x="185" y="235" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Record attempts and trigger</text>
+<polygon points="530,163.0 658.0,215 530,267.0 402.0,215" fill="#FFF3D9" stroke="#924900" stroke-width="1.6" />
+<text x="530" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">Current owner</text>
+<text x="530" y="231" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">available?</text>
+<rect x="741.0" y="176.0" width="268" height="78" rx="9" fill="#E3F6F0" stroke="#087668" stroke-width="1.4"/>
+<text x="875" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#087668" text-anchor="middle">Show person or group</text>
+<text x="875" y="235" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Use the verified channel</text>
+<polyline points="319,215 402,215" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="402,215 392.95248336780037,210.74060534934 392.95248336780037,219.25939465066" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<polyline points="658,215 741,215" fill="none" stroke="#087668" stroke-width="2.1" />
+<polygon points="741,215 731.9524833678004,210.74060534934 731.9524833678004,219.25939465066" fill="#087668" stroke="#087668" stroke-width="1" />
+<rect x="685.72314453125" y="189" width="33.5537109375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="702.5" y="205" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#087668" text-anchor="middle">Yes</text>
+<rect x="396.0" y="328.0" width="268" height="78" rx="9" fill="#FFF3D9" stroke="#924900" stroke-width="1.4"/>
+<text x="530" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#924900" text-anchor="middle">Resolve a fallback</text>
+<text x="530" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Project queue, then duty desk</text>
+<polyline points="530,267 530,328" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="530,328 534.2593946506599,318.95248336780037 525.7406053493401,318.95248336780037" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="514.4501953125" y="286.5" width="31.099609375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="530" y="302.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">No</text>
+<rect x="51.0" y="328.0" width="268" height="78" rx="9" fill="#FDEDE8" stroke="#A03329" stroke-width="1.4"/>
+<text x="185" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#A03329" text-anchor="middle">Routing blocked</text>
+<text x="185" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Flag internal support queue</text>
+<polyline points="396,367 319,367" fill="none" stroke="#A03329" stroke-width="2.1" />
+<polygon points="319,367 328.04751663219963,371.25939465066 328.04751663219963,362.74060534934" fill="#A03329" stroke="#A03329" stroke-width="1" />
+<rect x="334.14697265625" y="341" width="46.7060546875" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="357.5" y="357" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#A03329" text-anchor="middle">None</text>
+<rect x="741.0" y="328.0" width="268" height="78" rx="9" fill="#EAF4FF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="875" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0064AF" text-anchor="middle">Prepare findings</text>
+<text x="875" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Redact and check access</text>
+<polyline points="664,367 741,367" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="741,367 731.9524833678004,362.74060534934 731.9524833678004,371.25939465066" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="676.416015625" y="341" width="52.16796875" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="702.5" y="357" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">Found</text>
+<polyline points="875,254 875,328" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="875,328 879.2593946506599,318.95248336780037 870.7406053493401,318.95248336780037" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="741.0" y="480.0" width="268" height="78" rx="9" fill="#EAF4FF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="875" y="515" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0064AF" text-anchor="middle">Ask user to contact</text>
+<text x="875" y="539" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Copy brief or open channel</text>
+<polyline points="875,406 875,480" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="875,480 879.2593946506599,470.95248336780037 870.7406053493401,470.95248336780037" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<polygon points="530,467.0 658.0,519 530,571.0 402.0,519" fill="#FFF3D9" stroke="#924900" stroke-width="1.6" />
+<text x="530" y="515" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">Accepted</text>
+<text x="530" y="535" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">by deadline?</text>
+<polyline points="741,519 658,519" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="658,519 667.0475166321996,523.2593946506599 667.0475166321996,514.7406053493401" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="51.0" y="480.0" width="268" height="78" rx="9" fill="#FDEDE8" stroke="#A03329" stroke-width="1.4"/>
+<text x="185" y="515" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#A03329" text-anchor="middle">Show backup route</text>
+<text x="185" y="539" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Flag overdue to duty lead</text>
+<polyline points="402,519 319,519" fill="none" stroke="#A03329" stroke-width="2.1" />
+<polygon points="319,519 328.04751663219963,523.2593946506599 328.04751663219963,514.7406053493401" fill="#A03329" stroke="#A03329" stroke-width="1" />
+<rect x="341.9501953125" y="493" width="31.099609375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="357.5" y="509" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#A03329" text-anchor="middle">No</text>
+<rect x="51.0" y="632.0" width="268" height="78" rx="9" fill="#F1F5F9" stroke="#132E4A" stroke-width="1.4"/>
+<text x="185" y="667" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#132E4A" text-anchor="middle">Track until accepted</text>
+<text x="185" y="691" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Support remains responsible</text>
+<polyline points="185,558 185,632" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="185,632 189.25939465066,622.9524833678004 180.74060534934,622.9524833678004" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="396.0" y="632.0" width="268" height="78" rx="9" fill="#E3F6F0" stroke="#087668" stroke-width="1.4"/>
+<text x="530" y="667" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#087668" text-anchor="middle">Record human owner</text>
+<text x="530" y="691" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Capture next update time</text>
+<polyline points="530,571 530,632" fill="none" stroke="#087668" stroke-width="2.1" />
+<polygon points="530,632 534.2593946506599,622.9524833678004 525.7406053493401,622.9524833678004" fill="#087668" stroke="#087668" stroke-width="1" />
+<rect x="513.22314453125" y="590.5" width="33.5537109375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="530" y="606.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#087668" text-anchor="middle">Yes</text>
+<polyline points="319,671 396,671" fill="none" stroke="#087668" stroke-width="2.1" />
+<polygon points="396,671 386.95248336780037,666.7406053493401 386.95248336780037,675.2593946506599" fill="#087668" stroke="#087668" stroke-width="1" />
+<rect x="321.81494140625" y="645" width="71.3701171875" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="357.5" y="661" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#087668" text-anchor="middle">Accepted</text>
+<rect x="741.0" y="632.0" width="268" height="78" rx="9" fill="#E3F6F0" stroke="#087668" stroke-width="1.4"/>
+<text x="875" y="667" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#087668" text-anchor="middle">Verify human fix</text>
+<text x="875" y="691" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Review the lesson on p. 6</text>
+<polyline points="664,671 741,671" fill="none" stroke="#087668" stroke-width="2.1" />
+<polygon points="741,671 731.9524833678004,666.7406053493401 731.9524833678004,675.2593946506599" fill="#087668" stroke="#087668" stroke-width="1" />
+<polyline points="44,769 1016,769" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="44" y="795" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#445F77" text-anchor="start">The copyable brief does not send a message. Missing contact data must never produce a guessed name or address.</text>
+<text x="1016" y="795" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#0064AF" text-anchor="end">05  /  08</text>
+</svg>

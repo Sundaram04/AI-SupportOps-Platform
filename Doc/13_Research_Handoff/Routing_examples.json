@@ -1,0 +1,66 @@
+[
+  {
+    "scope": "Public cloud",
+    "illustrative_group": "Cloud Operations",
+    "illustrative_backup": "Cloud duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Private cloud",
+    "illustrative_group": "Private Infrastructure",
+    "illustrative_backup": "Infrastructure duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Build and release",
+    "illustrative_group": "DevOps Engineering",
+    "illustrative_backup": "Platform duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Application",
+    "illustrative_group": "Application owner",
+    "illustrative_backup": "Engineering duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Reporting in production",
+    "illustrative_group": "Reporting Platform on-call",
+    "illustrative_backup": "Operations Duty Desk",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Critical outage",
+    "illustrative_group": "Incident Response",
+    "illustrative_backup": "Incident duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Suspected exposure",
+    "illustrative_group": "Security Response",
+    "illustrative_backup": "Security duty lead",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  },
+  {
+    "scope": "Unknown service",
+    "illustrative_group": "Project Support",
+    "illustrative_backup": "Operations Duty Desk",
+    "verified": false,
+    "channel": null,
+    "ack_minutes": null
+  }
+]

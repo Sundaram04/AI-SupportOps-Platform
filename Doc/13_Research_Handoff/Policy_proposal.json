@@ -1,0 +1,32 @@
+{
+  "status": "Design proposal only",
+  "max_solution_attempts": 3,
+  "scope": "canonical incident across agents and reopenings",
+  "count_on": "first presentation of each distinct actionable remedy to requester or reviewer",
+  "on_exhaustion": "block AI solutions and display a human contact with findings",
+  "early_exit": [
+    "human requested",
+    "critical outage",
+    "suspected exposure",
+    "unsafe or uncertain action",
+    "production failure",
+    "no distinct safe alternative",
+    "deadline risk"
+  ],
+  "approval_sequence": [
+    "DEV reviewer",
+    "automated tests and human validation",
+    "different production reviewer",
+    "verify artifact and target",
+    "monitor release"
+  ],
+  "knowledge_states": [
+    "Draft",
+    "In review",
+    "Published",
+    "Suspended",
+    "Retired"
+  ],
+  "external_send_by_default": false,
+  "production_enabled_by_default": false
+}

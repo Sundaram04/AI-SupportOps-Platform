@@ -1,0 +1,11 @@
+✔ A demo requester, support engineer, DEV tester and release approver resolve a production ticket (6255.2763ms)
+✔ Three unsuccessful remedies end in a human handoff and never a fourth remedy (718.2073ms)
+✔ Access boundaries protect ticket evidence, settings and unrelated workspaces (607.0102ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7926.4359

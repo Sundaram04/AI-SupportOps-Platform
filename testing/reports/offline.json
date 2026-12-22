@@ -1,0 +1,322 @@
+{
+  "mode": "offline",
+  "started": "2026-12-22T14:36:35.664Z",
+  "ended": "2026-12-22T14:38:27.612Z",
+  "model": "Loopback model fixture",
+  "results": [
+    {
+      "name": "Start isolated PostgreSQL, Spring Boot, TLS bridge and seven identities",
+      "status": "PASS",
+      "ms": 28959,
+      "detail": "Synthetic checkout project. Seven service routes, six roles and one excluded account."
+    },
+    {
+      "name": "Requester receives one actionable suggestion",
+      "status": "PASS",
+      "ms": 1450,
+      "detail": "INC-1042 · Local model fixture · failed advice recorded."
+    },
+    {
+      "name": "Support prepares a reviewable fix from the observed configuration",
+      "status": "PASS",
+      "ms": 73,
+      "detail": "readiness=/obsolete to readiness=/readyz. Test, risk and rollback present."
+    },
+    {
+      "name": "Access rules block requester approval and stale proposals",
+      "status": "PASS",
+      "ms": 91,
+      "detail": ""
+    },
+    {
+      "name": "Tester approval runs the exact diff in isolated DEV",
+      "status": "PASS",
+      "ms": 2317,
+      "detail": "Reproduced 503 on the baseline. Patched checkout and the independent control returned 200."
+    },
+    {
+      "name": "Release gate enforces manual validation, distinct role and digest",
+      "status": "PASS",
+      "ms": 96,
+      "detail": ""
+    },
+    {
+      "name": "Release reviewer promotes the tested artifact to loopback only",
+      "status": "PASS",
+      "ms": 2299,
+      "detail": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "name": "Confirmation, independent lesson approval and reopening",
+      "status": "PASS",
+      "ms": 202,
+      "detail": "Two attempts retained. Lesson withdrawn on reopening."
+    },
+    {
+      "name": "The offline model transport stays on loopback",
+      "status": "PASS",
+      "ms": 0,
+      "detail": ""
+    },
+    {
+      "name": "Nonmembers, audit-only users and missing CSRF tokens are blocked",
+      "status": "PASS",
+      "ms": 88,
+      "detail": ""
+    },
+    {
+      "name": "Requester visibility and sanitisation of synthetic secrets",
+      "status": "PASS",
+      "ms": 99,
+      "detail": ""
+    },
+    {
+      "name": "GitHub connections outside the allowlist are rejected before any scan",
+      "status": "PASS",
+      "ms": 49,
+      "detail": ""
+    },
+    {
+      "name": "Intake routes Public cloud to its owner",
+      "status": "PASS",
+      "ms": 40,
+      "detail": ""
+    },
+    {
+      "name": "Intake routes Private cloud to its owner",
+      "status": "PASS",
+      "ms": 40,
+      "detail": ""
+    },
+    {
+      "name": "Intake routes DevOps to its owner",
+      "status": "PASS",
+      "ms": 43,
+      "detail": ""
+    },
+    {
+      "name": "Intake routes Development to its owner",
+      "status": "PASS",
+      "ms": 39,
+      "detail": ""
+    },
+    {
+      "name": "Intake routes Production support to its owner",
+      "status": "PASS",
+      "ms": 36,
+      "detail": ""
+    },
+    {
+      "name": "Critical and sensitive cases bypass the model and route immediately",
+      "status": "PASS",
+      "ms": 185,
+      "detail": ""
+    },
+    {
+      "name": "Pausing automation prevents model requests",
+      "status": "PASS",
+      "ms": 133,
+      "detail": ""
+    },
+    {
+      "name": "A duplicate links to the parent and cannot start another remedy",
+      "status": "PASS",
+      "ms": 139,
+      "detail": ""
+    },
+    {
+      "name": "Concurrent submissions consume just one remedy",
+      "status": "PASS",
+      "ms": 150,
+      "detail": ""
+    },
+    {
+      "name": "Malformed model reply stops automation without counting a remedy",
+      "status": "PASS",
+      "ms": 104,
+      "detail": ""
+    },
+    {
+      "name": "Per-ticket model budget stops a second call",
+      "status": "PASS",
+      "ms": 248,
+      "detail": ""
+    },
+    {
+      "name": "A reworded duplicate patch is refused before another attempt is spent",
+      "status": "PASS",
+      "ms": 293,
+      "detail": ""
+    },
+    {
+      "name": "Three failures produce a complete escalation and prohibit a fourth attempt",
+      "status": "PASS",
+      "ms": 314,
+      "detail": "Requester received the primary team, backup, initial findings and all three outcomes."
+    },
+    {
+      "name": "Human acceptance, resolution, confirmation and reopening preserve the limit",
+      "status": "PASS",
+      "ms": 181,
+      "detail": ""
+    },
+    {
+      "name": "A changed baseline invalidates pending DEV approval",
+      "status": "PASS",
+      "ms": 193,
+      "detail": ""
+    },
+    {
+      "name": "A failing DEV control blocks release",
+      "status": "PASS",
+      "ms": 1943,
+      "detail": ""
+    },
+    {
+      "name": "An unverified job identifier escalates without dispatching twice",
+      "status": "PASS",
+      "ms": 2385,
+      "detail": ""
+    },
+    {
+      "name": "Failed canary triggers rollback and a human recovery review",
+      "status": "PASS",
+      "ms": 7447,
+      "detail": ""
+    },
+    {
+      "name": "Long-running DEV is polled once without replay and QA skips release",
+      "status": "PASS",
+      "ms": 18830,
+      "detail": ""
+    },
+    {
+      "name": "PostgreSQL keeps audit evidence and the remedy lock after JVM restart",
+      "status": "PASS",
+      "ms": 14082,
+      "detail": "102 events persisted before restart."
+    },
+    {
+      "name": "Alertmanager authentication, duplicate delivery and recovery notification",
+      "status": "PASS",
+      "ms": 413,
+      "detail": ""
+    },
+    {
+      "name": "Chromium desktop · sign in, raise ticket and report failed advice",
+      "status": "PASS",
+      "ms": 3942,
+      "detail": ""
+    },
+    {
+      "name": "Chromium support · inspect board and submit a patch for review",
+      "status": "PASS",
+      "ms": 1916,
+      "detail": ""
+    },
+    {
+      "name": "Chromium tester · approve DEV and record independent validation",
+      "status": "PASS",
+      "ms": 7903,
+      "detail": ""
+    },
+    {
+      "name": "Chromium release · promote locally with the reviewer role",
+      "status": "PASS",
+      "ms": 7684,
+      "detail": ""
+    },
+    {
+      "name": "Chromium requester · confirm recovery and inspect mobile ticket",
+      "status": "PASS",
+      "ms": 3163,
+      "detail": ""
+    },
+    {
+      "name": "Chromium auditor · validate read-only navigation and escalation brief",
+      "status": "PASS",
+      "ms": 1806,
+      "detail": ""
+    },
+    {
+      "name": "Dispose of isolated database, temporary certificate and test JVM",
+      "status": "PASS",
+      "ms": 1005,
+      "detail": ""
+    }
+  ],
+  "runs": [
+    {
+      "id": "4361def5-d5ad-455a-a48e-364997990ad2",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1042,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "d2d50ca6-018b-4a79-8b51-315779124b79",
+      "stage": "Production",
+      "state": "Passed",
+      "ticket": 1042,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "b6cc5e5f-07a8-4b28-87ba-e9781f75f17c",
+      "stage": "DEV",
+      "state": "Failed",
+      "ticket": 1060,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "75d6b37a-0ca6-48a3-8809-86e582aa4595",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1061,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "2dca1796-a0e2-4202-833c-64b8dbda5303",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1062,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "3b84c247-308e-49c9-8467-419e9990bfa8",
+      "stage": "Production",
+      "state": "Failed",
+      "ticket": 1062,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "1e6b3d21-2bb5-4765-8b69-967d677041ca",
+      "stage": "Rollback",
+      "state": "Passed",
+      "ticket": 1062,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "54b2f431-3f81-48fc-8849-85f2c901d93d",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1063,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "e326cadf-870c-4770-9f1f-6916f2958d3d",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1065,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "3069c2ae-4604-4f8a-aaae-a71063560d6a",
+      "stage": "Production",
+      "state": "Passed",
+      "ticket": 1065,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    }
+  ],
+  "fixtureModelRequests": 17,
+  "success": true
+}

@@ -1,0 +1,138 @@
+{
+  "status": "Proposal, no live system",
+  "sections": [
+    {
+      "id": "Product_brief",
+      "name": "What the platform should do",
+      "file": "01_Executive_Summary/Product_brief.md"
+    },
+    {
+      "id": "System_design",
+      "name": "Architecture and trust boundaries",
+      "file": "02_Architecture/System_design.md"
+    },
+    {
+      "id": "Data_and_events",
+      "name": "Data model and event contracts",
+      "file": "02_Architecture/Data_and_events.md"
+    },
+    {
+      "id": "Navigation",
+      "name": "Workspace navigation",
+      "file": "03_Navigation/Navigation.md"
+    },
+    {
+      "id": "Ownership_and_routing",
+      "name": "Who should take the next action?",
+      "file": "04_Organisation_Settings/Ownership_and_routing.md"
+    },
+    {
+      "id": "Connect_a_service",
+      "name": "How to onboard a service",
+      "file": "05_Project_Settings/Connect_a_service.md"
+    },
+    {
+      "id": "Agent_responsibilities",
+      "name": "How the agents work together",
+      "file": "06_Modules/Agent_responsibilities.md"
+    },
+    {
+      "id": "Continuous_learning",
+      "name": "How each resolved case improves the next one",
+      "file": "06_Modules/Continuous_learning.md"
+    },
+    {
+      "id": "Outcome_metrics",
+      "name": "How to measure improvement",
+      "file": "06_Modules/Outcome_metrics.md"
+    },
+    {
+      "id": "Interaction_spec",
+      "name": "What the user sees",
+      "file": "07_UI_UX/Interaction_spec.md"
+    },
+    {
+      "id": "Screen_guide",
+      "name": "Review the ticket screens",
+      "file": "08_Screen_References/Screen_guide.md"
+    },
+    {
+      "id": "Attempt_policy",
+      "name": "What counts as one of the three attempts?",
+      "file": "09_Workflows/Attempt_policy.md"
+    },
+    {
+      "id": "Release_controls",
+      "name": "How an approved fix reaches production",
+      "file": "09_Workflows/Release_controls.md"
+    },
+    {
+      "id": "Handoff_example",
+      "name": "A completed handoff after three attempts",
+      "file": "09_Workflows/Handoff_example.md"
+    },
+    {
+      "id": "Handoff_template",
+      "name": "Copyable initial findings template",
+      "file": "09_Workflows/Handoff_template.md"
+    },
+    {
+      "id": "Access_model",
+      "name": "Who may see, propose, approve or act?",
+      "file": "10_Permissions/Access_model.md"
+    },
+    {
+      "id": "Reference_register",
+      "name": "What informed the design",
+      "file": "11_Source_and_Evidence/Reference_register.md"
+    },
+    {
+      "id": "Pilot_and_decisions",
+      "name": "What to decide before the pilot",
+      "file": "13_Research_Handoff/Pilot_and_decisions.md"
+    },
+    {
+      "id": "Acceptance_cases",
+      "name": "Acceptance scenarios for the pilot",
+      "file": "13_Research_Handoff/Acceptance_cases.md"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "01 / Ticket journey",
+      "path": "09_Workflows/01_Ticket_journey.svg"
+    },
+    {
+      "title": "Who can make a change?",
+      "path": "02_Architecture/Architecture.svg"
+    },
+    {
+      "title": "04 / Human handoff and acknowledgement",
+      "path": "09_Workflows/04_Human_handoff.svg"
+    },
+    {
+      "title": "05 / Continuous learning from verified outcomes",
+      "path": "09_Workflows/05_Learning_loop.svg"
+    },
+    {
+      "title": "Ticket queue",
+      "path": "08_Screen_References/01_Queue.svg"
+    },
+    {
+      "title": "After three attempts",
+      "path": "08_Screen_References/02_Handoff.svg"
+    },
+    {
+      "title": "Production review",
+      "path": "08_Screen_References/03_Production_review.svg"
+    },
+    {
+      "title": "02 / Three-attempt decision",
+      "path": "09_Workflows/02_Three_attempts.svg"
+    },
+    {
+      "title": "03 / Development and production approvals",
+      "path": "09_Workflows/03_Release_gates.svg"
+    }
+  ]
+}

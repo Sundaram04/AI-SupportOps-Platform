@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" role="img"><title>After the third unsuccessful solution</title><desc>Fictional data and illustrative controls for design review. This screen does not perform any ticket action.</desc>
+<rect x="0" y="0" width="1060" height="820" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<rect x="0" y="0" width="1060" height="8" rx="0" fill="#0064AF" stroke="none" stroke-width="1.4"/>
+<text x="44" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#132E4A" text-anchor="start">SUPPORTOPS</text>
+<text x="190" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">SCREEN REFERENCE</text>
+<text x="1016" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="end">DESIGN PROPOSAL     /     V1</text>
+<text x="44" y="91" font-family="Segoe UI,Arial,sans-serif" font-size="35" font-weight="700" fill="#132E4A" text-anchor="start">After the third unsuccessful solution</text>
+<text x="44" y="123" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#445F77" text-anchor="start">Fictional data and illustrative controls for design review. This screen does not perform any ticket action.</text>
+<polyline points="44,145 1016,145" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<rect x="44" y="165" width="972" height="565" rx="3" fill="#FFFFFF" stroke="#D4E0E9" stroke-width="1.4"/>
+<rect x="44" y="165" width="972" height="47" rx="0" fill="#242F3F" stroke="none" stroke-width="1.4"/>
+<text x="62" y="195" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">SupportOps</text>
+<text x="235" y="195" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start">Pilot organisation    /    Service operations    /    Tickets</text>
+<rect x="44" y="212" width="174" height="518" rx="0" fill="#F1F5F9" stroke="none" stroke-width="1.4"/>
+<text x="68" y="253" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Overview</text>
+<rect x="44" y="269" width="174" height="39" rx="0" fill="#DCEBFC" stroke="none" stroke-width="1.4"/>
+<rect x="44" y="269" width="4" height="39" rx="0" fill="#0064AF" stroke="none" stroke-width="1.4"/>
+<text x="68" y="295" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#0064AF" text-anchor="start">Tickets</text>
+<text x="68" y="337" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Agents</text>
+<text x="68" y="379" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Repositories</text>
+<text x="68" y="421" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Environments</text>
+<text x="68" y="463" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Approvals</text>
+<text x="68" y="505" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Pipelines</text>
+<text x="68" y="547" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Knowledge</text>
+<text x="68" y="589" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Analytics</text>
+<text x="68" y="704" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#445F77" text-anchor="start">Project settings</text>
+<text x="242" y="257" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#132E4A" text-anchor="start">INC-1042     PDF export returns 503</text>
+<text x="242" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#445F77" text-anchor="start">Details</text>
+<text x="314.28173828125" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#445F77" text-anchor="start">Investigation</text>
+<text x="428.70703125" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#445F77" text-anchor="start">Solution</text>
+<text x="511.55029296875" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#445F77" text-anchor="start">Tests</text>
+<text x="572.14990234375" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#0064AF" text-anchor="start">Handoff</text>
+<rect x="572.14990234375" y="311" width="55.94970703125" height="3" rx="0" fill="#0064AF" stroke="none" stroke-width="1.4"/>
+<text x="654.099609375" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#445F77" text-anchor="start">History</text>
+<polyline points="242,315 993,315" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<rect x="242" y="335" width="749" height="71" rx="5" fill="#FDEDE8" stroke="none" stroke-width="1.4"/>
+<rect x="242" y="335" width="4" height="71" rx="0" fill="#A03329" stroke="none" stroke-width="1.4"/>
+<text x="258" y="362" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#A03329" text-anchor="start">Handoff required     3 of 3 attempts used</text>
+<text x="258" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Automated fixes have stopped. Production remains on release R42. No live change was made.</text>
+<text x="242" y="445" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#132E4A" text-anchor="start">Contact Reporting Platform on-call</text>
+<text x="242" y="474" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="start">Use Help Desk / Reporting / Production. If there is no reply by 10:45 UTC, use the Operations Duty Desk.</text>
+<rect x="242" y="496" width="749" height="36" rx="0" fill="#EEF3F8" stroke="none" stroke-width="1.4"/>
+<text x="255" y="519.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="start">Attempt</text>
+<text x="382" y="519.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="start">Action</text>
+<text x="682" y="519.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="start">Result</text>
+<polyline points="242,532 991,532" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="255" y="555.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">1   10:08</text>
+<text x="382" y="555.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">Single-report export</text>
+<text x="682" y="555.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">Still returned 503</text>
+<polyline points="242,568 991,568" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="255" y="591.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">2   10:18</text>
+<text x="382" y="591.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">DEV D21 changed readiness path</text>
+<text x="682" y="591.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">Probe passed, export failed</text>
+<polyline points="242,604 991,604" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="255" y="627.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">3   10:27</text>
+<text x="382" y="627.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">DEV D24 tested the service port</text>
+<text x="682" y="627.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#132E4A" text-anchor="start">Gateway still returned 503</text>
+<polyline points="242,640 991,640" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<rect x="243" y="666" width="126.1162109375" height="36" rx="4" fill="#0064AF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="259" y="690" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="start">Copy findings</text>
+<rect x="401" y="666" width="195.38134765625" height="36" rx="4" fill="#FFFFFF" stroke="#D4E0E9" stroke-width="1.4"/>
+<text x="417" y="690" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#132E4A" text-anchor="start">Open approved channel</text>
+<polyline points="44,769 1016,769" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="44" y="795" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#445F77" text-anchor="start">Copy findings prepares a sanitised message. Opening a contact channel does not send the message.</text>
+</svg>

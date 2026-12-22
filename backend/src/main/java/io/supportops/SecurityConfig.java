@@ -1,0 +1,72 @@
+package io.supportops;
+
+import java.util.*;
+import org.springframework.context.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
+
+@Configuration
+@RestController
+class SecurityConfig {
+    @Value("${support.demo}") boolean demo;
+    @Value("${support.harbor:false}") boolean harbor;
+    @Value("${support.org}") String org;
+    @Value("${support.accounts}") String accounts;
+    static final List<String> ROLES = List.of("ADMIN","SUPPORT","REQUESTER","TESTER","RELEASE","AUDITOR");
+    final Map<String,String> roles = new LinkedHashMap<>();
+
+    @Bean
+    UserDetailsService users(@Value("${server.address}") String address, @Value("${support.live}") boolean live,
+                             @Value("${support.bridge}") String bridge, @Value("${support.repo-allow}") String repos) {
+        if (harbor && (!"127.0.0.1".equals(address) || demo || live || !bridge.isBlank() || !repos.isBlank()))
+            throw new IllegalStateException("Harbor requires a loopback-only pilot.");
+        var users = new InMemoryUserDetailsManager();
+        if (demo) {
+            if (!"127.0.0.1".equals(address) || live || !bridge.isBlank() || !repos.isBlank())
+                throw new IllegalStateException("Demo requires loopback and disabled external infrastructure.");
+            for (String role : ROLES) {
+                String name = role.toLowerCase(Locale.ROOT);
+                users.createUser(User.withUsername(name).password("{noop}local-demo").roles(role).build());
+                roles.put(name,role);
+            }
+        } else {
+            for (String spec : accounts.split(",")) {
+                String[] fields=spec.trim().split(":",3);
+                if (fields.length!=3 || !fields[0].matches("[a-z0-9._-]{1,40}") || !ROLES.contains(fields[1])
+                    || !fields[2].startsWith("$2") || fields[2].length()!=60)
+                    throw new IllegalStateException("Configure SUPPORT_ACCOUNTS as username:ROLE:bcryptHash entries.");
+                users.createUser(User.withUsername(fields[0]).password("{bcrypt}"+fields[2]).roles(fields[1]).build());
+                roles.put(fields[0],fields[1]);
+            }
+            if (!roles.containsValue("ADMIN")) throw new IllegalStateException("One administrator is required");
+        }
+        return users;
+    }
+
+    @Bean
+    SecurityFilterChain security(HttpSecurity http) throws Exception {
+        return http.csrf(c->c.ignoringRequestMatchers("/api/inbound/*"))
+            .authorizeHttpRequests(r->r.requestMatchers("/api/session","/api/login","/api/inbound/*").permitAll()
+                .requestMatchers("/api/**").authenticated().anyRequest().permitAll())
+            .formLogin(f->f.loginProcessingUrl("/api/login")
+                .successHandler((req,res,auth)->res.setStatus(204))
+                .failureHandler((req,res,e)->res.sendError(401)))
+            .logout(l->l.logoutUrl("/api/logout").logoutSuccessHandler((req,res,auth)->res.setStatus(204)))
+            .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->res.sendError(401)))
+            .headers(h->h.contentSecurityPolicy(c->c.policyDirectives("default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'")))
+            .build();
+    }
+
+    @GetMapping("/api/session")
+    Map<String,Object> session(Authentication auth, CsrfToken csrf) {
+        String user = auth==null?"":auth.getName();
+        return Map.of("username",user,"role",roles.getOrDefault(user,""),"demo",demo,"org",org,
+                "harbor",harbor,"csrf",csrf.getToken(),"accounts",demo || "ADMIN".equals(roles.get(user)) ? roles : Map.of());
+    }
+}

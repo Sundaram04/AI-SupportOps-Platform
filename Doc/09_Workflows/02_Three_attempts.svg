@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" role="img"><title>The three-attempt decision</title><desc>Count distinct remedies on the same incident across all agents, including suggestions that need no code change.</desc>
+<rect x="0" y="0" width="1060" height="820" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<rect x="0" y="0" width="1060" height="8" rx="0" fill="#0064AF" stroke="none" stroke-width="1.4"/>
+<text x="44" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#132E4A" text-anchor="start">SUPPORTOPS</text>
+<text x="190" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0064AF" text-anchor="start">WORKFLOW 02</text>
+<text x="1016" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#445F77" text-anchor="end">DESIGN PROPOSAL     /     V1</text>
+<text x="44" y="91" font-family="Segoe UI,Arial,sans-serif" font-size="35" font-weight="700" fill="#132E4A" text-anchor="start">The three-attempt decision</text>
+<text x="44" y="123" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#445F77" text-anchor="start">Count distinct remedies on the same incident across all agents, including suggestions that need no code change.</text>
+<polyline points="44,145 1016,145" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<rect x="51.0" y="176.0" width="268" height="78" rx="9" fill="#EAF4FF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="185" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0064AF" text-anchor="middle">Review current facts</text>
+<text x="185" y="235" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Check urgency and evidence</text>
+<polygon points="530,163.0 658.0,215 530,267.0 402.0,215" fill="#FFF3D9" stroke="#924900" stroke-width="1.6" />
+<text x="530" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">Safe new fix</text>
+<text x="530" y="231" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">and slot left?</text>
+<rect x="741.0" y="176.0" width="268" height="78" rx="9" fill="#FDEDE8" stroke="#A03329" stroke-width="1.4"/>
+<text x="875" y="211" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#A03329" text-anchor="middle">Stop and hand off</text>
+<text x="875" y="235" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Explain the reason on p. 5</text>
+<polyline points="319,215 402,215" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="402,215 392.95248336780037,210.74060534934 392.95248336780037,219.25939465066" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<polyline points="658,215 741,215" fill="none" stroke="#A03329" stroke-width="2.1" />
+<polygon points="741,215 731.9524833678004,210.74060534934 731.9524833678004,219.25939465066" fill="#A03329" stroke="#A03329" stroke-width="1" />
+<rect x="686.9501953125" y="189" width="31.099609375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="702.5" y="205" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#A03329" text-anchor="middle">No</text>
+<rect x="396.0" y="328.0" width="268" height="78" rx="9" fill="#EAF4FF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="530" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0064AF" text-anchor="middle">Reserve slot 1, 2 or 3</text>
+<text x="530" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Publish one remedy once</text>
+<polyline points="530,267 530,328" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="530,328 534.2593946506599,318.95248336780037 525.7406053493401,318.95248336780037" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="513.22314453125" y="286.5" width="33.5537109375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="530" y="302.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">Yes</text>
+<rect x="51.0" y="328.0" width="268" height="78" rx="9" fill="#F1F5F9" stroke="#132E4A" stroke-width="1.4"/>
+<text x="185" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#132E4A" text-anchor="middle">No extra slot</text>
+<text x="185" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Clarifications or status checks</text>
+<rect x="741.0" y="328.0" width="268" height="78" rx="9" fill="#F1F5F9" stroke="#132E4A" stroke-width="1.4"/>
+<text x="875" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#132E4A" text-anchor="middle">Same slot</text>
+<text x="875" y="387" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Approved tests and rollout</text>
+<polygon points="530,462.0 658.0,514 530,566.0 402.0,514" fill="#FFF3D9" stroke="#924900" stroke-width="1.6" />
+<text x="530" y="510" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">Outcome</text>
+<text x="530" y="530" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">confirmed?</text>
+<polyline points="530,406 530,462" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="530,462 534.2593946506599,452.95248336780037 525.7406053493401,452.95248336780037" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="51.0" y="475.0" width="268" height="78" rx="9" fill="#FFF3D9" stroke="#924900" stroke-width="1.4"/>
+<text x="185" y="510" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#924900" text-anchor="middle">Await evidence</text>
+<text x="185" y="534" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">If overdue, hand off</text>
+<rect x="741.0" y="475.0" width="268" height="78" rx="9" fill="#E3F6F0" stroke="#087668" stroke-width="1.4"/>
+<text x="875" y="510" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#087668" text-anchor="middle">Confirm resolution</text>
+<text x="875" y="534" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Success on 3 is valid</text>
+<polyline points="402,514 319,514" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="319,514 328.04751663219963,518.2593946506599 328.04751663219963,509.74060534934" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="325.2568359375" y="488" width="64.486328125" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="357.5" y="504" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">Pending</text>
+<polyline points="658,514 741,514" fill="none" stroke="#087668" stroke-width="2.1" />
+<polygon points="741,514 731.9524833678004,509.74060534934 731.9524833678004,518.2593946506599" fill="#087668" stroke="#087668" stroke-width="1" />
+<rect x="679.7109375" y="488" width="45.578125" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="702.5" y="504" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#087668" text-anchor="middle">Fixed</text>
+<polygon points="530,614.0 658.0,666 530,718.0 402.0,666" fill="#FFF3D9" stroke="#924900" stroke-width="1.6" />
+<text x="530" y="662" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">Third failure</text>
+<text x="530" y="682" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#924900" text-anchor="middle">or early stop?</text>
+<polyline points="530,566 530,614" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="530,614 534.2593946506599,604.9524833678004 525.7406053493401,604.9524833678004" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="505.2353515625" y="579.0" width="49.529296875" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="530" y="595.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">Failed</text>
+<rect x="51.0" y="627.0" width="268" height="78" rx="9" fill="#EAF4FF" stroke="#0064AF" stroke-width="1.4"/>
+<text x="185" y="662" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0064AF" text-anchor="middle">Reassess evidence</text>
+<text x="185" y="686" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Exclude the failed remedy</text>
+<rect x="741.0" y="627.0" width="268" height="78" rx="9" fill="#FDEDE8" stroke="#A03329" stroke-width="1.4"/>
+<text x="875" y="662" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#A03329" text-anchor="middle">Lock AI fixes</text>
+<text x="875" y="686" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#132E4A" text-anchor="middle">Contact a human now</text>
+<polyline points="402,666 319,666" fill="none" stroke="#536E87" stroke-width="2.1" />
+<polygon points="319,666 328.04751663219963,670.2593946506599 328.04751663219963,661.7406053493401" fill="#536E87" stroke="#536E87" stroke-width="1" />
+<rect x="341.9501953125" y="640" width="31.099609375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="357.5" y="656" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#536E87" text-anchor="middle">No</text>
+<polyline points="658,666 741,666" fill="none" stroke="#A03329" stroke-width="2.1" />
+<polygon points="741,666 731.9524833678004,661.7406053493401 731.9524833678004,670.2593946506599" fill="#A03329" stroke="#A03329" stroke-width="1" />
+<rect x="685.72314453125" y="640" width="33.5537109375" height="22" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.4"/>
+<text x="702.5" y="656" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#A03329" text-anchor="middle">Yes</text>
+<polyline points="51,666 22,666 22,215 51,215" fill="none" stroke="#0064AF" stroke-width="2.1" />
+<polygon points="51,215 41.95248336780037,210.74060534934 41.95248336780037,219.25939465066" fill="#0064AF" stroke="#0064AF" stroke-width="1" />
+<polyline points="44,769 1016,769" fill="none" stroke="#D4E0E9" stroke-width="1" />
+<text x="44" y="795" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#445F77" text-anchor="start">Changing agents, refreshing, reopening or renaming a remedy cannot reset the limit. No fourth proposal.</text>
+<text x="1016" y="795" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#0064AF" text-anchor="end">03  /  08</text>
+</svg>

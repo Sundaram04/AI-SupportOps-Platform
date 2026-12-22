@@ -1,0 +1,74 @@
+<testsuite name="SupportOps" tests="72" failures="0">
+<testcase classname="Live Gemini" name="Start isolated PostgreSQL, Spring Boot, TLS bridge and seven identities" time="38.577"></testcase>
+<testcase classname="Live Gemini" name="Requester receives one actionable suggestion" time="3.759"></testcase>
+<testcase classname="Live Gemini" name="Support prepares a reviewable fix from the observed configuration" time="9.046"></testcase>
+<testcase classname="Live Gemini" name="Access rules block requester approval and stale proposals" time="0.099"></testcase>
+<testcase classname="Live Gemini" name="Tester approval runs the exact diff in isolated DEV" time="2.858"></testcase>
+<testcase classname="Live Gemini" name="Release gate enforces manual validation, distinct role and digest" time="0.12"></testcase>
+<testcase classname="Live Gemini" name="Release reviewer promotes the tested artifact to loopback only" time="2.292"></testcase>
+<testcase classname="Live Gemini" name="Confirmation, independent lesson approval and reopening" time="0.235"></testcase>
+<testcase classname="Live Gemini" name="Dispose of isolated database, temporary certificate and test JVM" time="1.466"></testcase>
+<testcase classname="Local integration" name="Start isolated PostgreSQL, Spring Boot, TLS bridge and seven identities" time="28.959"></testcase>
+<testcase classname="Local integration" name="Requester receives one actionable suggestion" time="1.45"></testcase>
+<testcase classname="Local integration" name="Support prepares a reviewable fix from the observed configuration" time="0.073"></testcase>
+<testcase classname="Local integration" name="Access rules block requester approval and stale proposals" time="0.091"></testcase>
+<testcase classname="Local integration" name="Tester approval runs the exact diff in isolated DEV" time="2.317"></testcase>
+<testcase classname="Local integration" name="Release gate enforces manual validation, distinct role and digest" time="0.096"></testcase>
+<testcase classname="Local integration" name="Release reviewer promotes the tested artifact to loopback only" time="2.299"></testcase>
+<testcase classname="Local integration" name="Confirmation, independent lesson approval and reopening" time="0.202"></testcase>
+<testcase classname="Local integration" name="The offline model transport stays on loopback" time="0"></testcase>
+<testcase classname="Local integration" name="Nonmembers, audit-only users and missing CSRF tokens are blocked" time="0.088"></testcase>
+<testcase classname="Local integration" name="Requester visibility and sanitisation of synthetic secrets" time="0.099"></testcase>
+<testcase classname="Local integration" name="GitHub connections outside the allowlist are rejected before any scan" time="0.049"></testcase>
+<testcase classname="Local integration" name="Intake routes Public cloud to its owner" time="0.04"></testcase>
+<testcase classname="Local integration" name="Intake routes Private cloud to its owner" time="0.04"></testcase>
+<testcase classname="Local integration" name="Intake routes DevOps to its owner" time="0.043"></testcase>
+<testcase classname="Local integration" name="Intake routes Development to its owner" time="0.039"></testcase>
+<testcase classname="Local integration" name="Intake routes Production support to its owner" time="0.036"></testcase>
+<testcase classname="Local integration" name="Critical and sensitive cases bypass the model and route immediately" time="0.185"></testcase>
+<testcase classname="Local integration" name="Pausing automation prevents model requests" time="0.133"></testcase>
+<testcase classname="Local integration" name="A duplicate links to the parent and cannot start another remedy" time="0.139"></testcase>
+<testcase classname="Local integration" name="Concurrent submissions consume just one remedy" time="0.15"></testcase>
+<testcase classname="Local integration" name="Malformed model reply stops automation without counting a remedy" time="0.104"></testcase>
+<testcase classname="Local integration" name="Per-ticket model budget stops a second call" time="0.248"></testcase>
+<testcase classname="Local integration" name="A reworded duplicate patch is refused before another attempt is spent" time="0.293"></testcase>
+<testcase classname="Local integration" name="Three failures produce a complete escalation and prohibit a fourth attempt" time="0.314"></testcase>
+<testcase classname="Local integration" name="Human acceptance, resolution, confirmation and reopening preserve the limit" time="0.181"></testcase>
+<testcase classname="Local integration" name="A changed baseline invalidates pending DEV approval" time="0.193"></testcase>
+<testcase classname="Local integration" name="A failing DEV control blocks release" time="1.943"></testcase>
+<testcase classname="Local integration" name="An unverified job identifier escalates without dispatching twice" time="2.385"></testcase>
+<testcase classname="Local integration" name="Failed canary triggers rollback and a human recovery review" time="7.447"></testcase>
+<testcase classname="Local integration" name="Long-running DEV is polled once without replay and QA skips release" time="18.83"></testcase>
+<testcase classname="Local integration" name="PostgreSQL keeps audit evidence and the remedy lock after JVM restart" time="14.082"></testcase>
+<testcase classname="Local integration" name="Alertmanager authentication, duplicate delivery and recovery notification" time="0.413"></testcase>
+<testcase classname="Local integration" name="Dispose of isolated database, temporary certificate and test JVM" time="1.005"></testcase>
+<testcase classname="Browser" name="Chromium desktop · sign in, raise ticket and report failed advice" time="3.942"></testcase>
+<testcase classname="Browser" name="Chromium support · inspect board and submit a patch for review" time="1.916"></testcase>
+<testcase classname="Browser" name="Chromium tester · approve DEV and record independent validation" time="7.903"></testcase>
+<testcase classname="Browser" name="Chromium release · promote locally with the reviewer role" time="7.684"></testcase>
+<testcase classname="Browser" name="Chromium requester · confirm recovery and inspect mobile ticket" time="3.163"></testcase>
+<testcase classname="Browser" name="Chromium auditor · validate read-only navigation and escalation brief" time="1.806"></testcase>
+<testcase classname="Demo API" name="A demo requester, support engineer, DEV tester and release approver resolve a production ticket" time="6.255"></testcase>
+<testcase classname="Demo API" name="Three unsuccessful remedies end in a human handoff and never a fourth remedy" time="0.718"></testcase>
+<testcase classname="Demo API" name="Access boundaries protect ticket evidence, settings and unrelated workspaces" time="0.607"></testcase>
+<testcase classname="Java" name="Webhook authentication redelivery and recovery" time="2.187"></testcase>
+<testcase classname="Java" name="Configured model and no demo accounts" time="0.014"></testcase>
+<testcase classname="Java" name="Release requires manual validation and exact digest" time="0.085"></testcase>
+<testcase classname="Java" name="Failed canary triggers recovery and handoff" time="0.086"></testcase>
+<testcase classname="Java" name="Duplicate requests cannot consume two slots" time="0.041"></testcase>
+<testcase classname="Java" name="Sensitive issues skip automation and lessons" time="0.024"></testcase>
+<testcase classname="Java" name="Successful third attempt does not escalate" time="0.055"></testcase>
+<testcase classname="Java" name="Advice can be confirmed and learned" time="0.02"></testcase>
+<testcase classname="Java" name="Critical incident escalates without suggestions" time="0.016"></testcase>
+<testcase classname="Java" name="Missed acknowledgement routes to backup" time="0.041"></testcase>
+<testcase classname="Java" name="Third failure locks remedies and allows human recovery" time="0.027"></testcase>
+<testcase classname="Java" name="No secrets in evidence" time="0.011"></testcase>
+<testcase classname="Java" name="Monitoring formats" time="0.012"></testcase>
+<testcase classname="Java" name="Failed dev cannot reach live" time="0.026"></testcase>
+<testcase classname="Java" name="Stop control and role boundaries" time="0.015"></testcase>
+<testcase classname="Java" name="Index continues the same commit and reuses unchanged blobs" time="0.17"></testcase>
+<testcase classname="Java" name="Bridge accepts pending and rejects different artifact or run" time="0.011"></testcase>
+<testcase classname="Java" name="Stale release blocks dispatch" time="0.011"></testcase>
+<testcase classname="Java" name="Github webhook verification and reference exclusion" time="0.018"></testcase>
+<testcase classname="Java" name="Every local fixture is reproducible and rejects unreviewed edits" time="0.015"></testcase>
+</testsuite>

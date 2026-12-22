@@ -1,0 +1,80 @@
+{
+  "mode": "gemini",
+  "started": "2026-12-22T14:30:10.287Z",
+  "ended": "2026-12-22T14:31:08.884Z",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "name": "Start isolated PostgreSQL, Spring Boot, TLS bridge and seven identities",
+      "status": "PASS",
+      "ms": 38577,
+      "detail": "Synthetic checkout project. Seven service routes, six roles and one excluded account."
+    },
+    {
+      "name": "Requester receives one actionable suggestion",
+      "status": "PASS",
+      "ms": 3759,
+      "detail": "INC-1042 · Live Gemini via Spring AI · failed advice recorded."
+    },
+    {
+      "name": "Support prepares a reviewable fix from the observed configuration",
+      "status": "PASS",
+      "ms": 9046,
+      "detail": "readiness=/obsolete to readiness=/readyz. Test, risk and rollback present."
+    },
+    {
+      "name": "Access rules block requester approval and stale proposals",
+      "status": "PASS",
+      "ms": 99,
+      "detail": ""
+    },
+    {
+      "name": "Tester approval runs the exact diff in isolated DEV",
+      "status": "PASS",
+      "ms": 2858,
+      "detail": "Reproduced 503 on the baseline. Patched checkout and the independent control returned 200."
+    },
+    {
+      "name": "Release gate enforces manual validation, distinct role and digest",
+      "status": "PASS",
+      "ms": 120,
+      "detail": ""
+    },
+    {
+      "name": "Release reviewer promotes the tested artifact to loopback only",
+      "status": "PASS",
+      "ms": 2292,
+      "detail": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "name": "Confirmation, independent lesson approval and reopening",
+      "status": "PASS",
+      "ms": 235,
+      "detail": "Two attempts retained. Lesson withdrawn on reopening."
+    },
+    {
+      "name": "Dispose of isolated database, temporary certificate and test JVM",
+      "status": "PASS",
+      "ms": 1466,
+      "detail": ""
+    }
+  ],
+  "runs": [
+    {
+      "id": "d5662168-977d-4dfb-9ed3-69dd00f65574",
+      "stage": "DEV",
+      "state": "Passed",
+      "ticket": 1042,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    },
+    {
+      "id": "ce014c0d-37ae-435d-940c-71f5aaec1307",
+      "stage": "Production",
+      "state": "Passed",
+      "ticket": 1042,
+      "artifact": "sha256:85bf39b6e4eeb1e30bfa6aae2f8de12422889a6776478b3ad285e86d98303dcf"
+    }
+  ],
+  "fixtureModelRequests": 0,
+  "success": true
+}
