@@ -6,6 +6,8 @@ This project exercises the packaged SupportOps app using a checkout incident, a 
 
 ## Persistent pilot check
 
+For the isolated hosted profile, follow the [Docker test steps](../DEPLOYMENT.md#local-development-and-verification). The [cloud suite](cloud.mjs) runs [evaluator checks](evaluator.mjs) against an ephemeral loopback service. Chromium tests the login card at four viewport widths, copy and reveal controls, two independent sessions, sample data, denied operator routes and logout. The suite checks the hash format in PostgreSQL, password rotation on restart and preservation of operator records. It never uses the deployed login.
+
 The saved report covers the disposable environments described below. To exercise the separate PostgreSQL pilot, run `.\Pilot.ps1 -Action CheckHarbor` from the project root. This optional [browser check](pilot.mjs) signs into the local pilot, creates a real sample in its database and requests two Gemini responses. It uses the local simulator, confirms the resolution and leaves the closed sample in the project. No keys, passwords or browser storage are saved by the check.
 
 ## Incident and acceptance criteria

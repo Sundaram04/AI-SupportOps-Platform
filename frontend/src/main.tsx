@@ -9,6 +9,7 @@ import {ProjectPage} from './Project'
 import {Avatar,Dialog} from './ui'
 import {Harbor,harborId,harborUsers} from './Harbor'
 import './style.css'
+import {DemoAccess} from './DemoAccess'
 
 const routes=[
  ['Overview',LayoutDashboard],['Tickets',TicketIcon],['Agents',Bot],['Repositories',GitBranch],['Environments',Server],['Approvals',ClipboardCheck],['Pipelines',Workflow],['Knowledge',BookOpen],['Analytics',ChartNoAxesCombined],['Audit',ScrollText],['Settings',Settings2]
@@ -22,15 +23,17 @@ function App(){
  const [page,setPage]=useState('Tickets'),[number,setNumber]=useState<number>(),[modal,setModal]=useState(''),[filter,setFilter]=useState('')
  const [error,setError]=useState(''),[toast,setToast]=useState(''),[busy,setBusy]=useState(false),[collapsed,collapse]=useState(false),[mobile,setMobile]=useState(false)
  const [loginUser,setLoginUser]=useState('pilot.requester')
+ const loginForm=useRef<HTMLFormElement>(null)
+ const [filled,setFilled]=useState(false)
  const seq=useRef(0),inFlight=useRef(false)
  function go(name:string){setNumber(undefined);setPage(name);setModal('');setMobile(false);setFilter('');window.scrollTo(0,0)}
  function open(n:number){setNumber(n);setModal('');window.scrollTo(0,0)}
  function changeProject(next:string){seq.current++;setId(next);setView(undefined);localStorage.setItem('ops.project',next);history.replaceState(null,'','?project='+encodeURIComponent(next));go('Tickets')}
- async function refresh(target=id){
-   if(!target)return
+ async function refresh(target=id,preview=user?.evaluator){
+   if(!target&&!preview)return
    const request=++seq.current
    try{
-     const data=await api('projects/'+target)
+     const data=await api(preview?'evaluator':'projects/'+target)
      if(request===seq.current){setView(data);setError('')}
    }catch(e){if(request===seq.current)setError((e as Error).message)}
  }
@@ -39,10 +42,15 @@ function App(){
    if(localBuild&&!s.username&&s.demo&&!sessionStorage.getItem('ops.logout'))s=await signIn('support','local-demo')
    setUser(s)
    if(!s.username){setId('');setView(undefined);return}
+   if(s.evaluator){
+     setId('');setProjects([]);go('Overview')
+     await refresh('',true)
+     return
+   }
    const all=await api('projects');setProjects(all)
    const preferred=new URLSearchParams(location.search).get('project')||localStorage.getItem('ops.project')||(s.harbor?harborId:'')
    const next=all.find((p:{id:string})=>p.id===preferred)?.id||all[0]?.id||''
-   setId(next);await refresh(next)
+   setId(next);await refresh(next,false)
  }
  useEffect(()=>{load().catch(e=>setError(e.message))},[])
  useEffect(()=>{if(!id)return;const timer=setInterval(()=>{if(!inFlight.current&&!document.hidden)refresh(id)},6000);return()=>clearInterval(timer)},[id])
@@ -63,7 +71,7 @@ function App(){
     })
  }
  async function login(name:string,password:string){
-   await perform(async()=>{seq.current++;setModal('');setView(undefined);setUser(undefined)
+   await perform(async()=>{seq.current++;setModal('');setView(undefined);setUser(undefined);setFilled(false)
     sessionStorage.removeItem('ops.logout')
     try{await load(await signIn(name,password))}catch(e){setUser(await session());throw e}
    })
@@ -91,23 +99,47 @@ function App(){
     if(error){el.querySelector('.heading')?.after(warning);warning.scrollIntoView({block:'nearest'})}else warning.remove()
  },[error,modal])
  if(!user)return <div className="login">{brand}<p>{error||'Opening workspace…'}</p>{error&&<button onClick={()=>location.reload()}>Retry</button>}</div>
- if(!user.username)return <main className="login">{brand}<form className="panel" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);login(String(f.get('username')),String(f.get('password')))}}><h1>{user.harbor?'Pilot sign in':'Sign in'}</h1>
+ const access=user.demoAccess
+ function fillDemo(){
+   const form=loginForm.current
+   if(!form||!access)return
+   for(const key of ['username','password'] as const){
+     const input=form.elements.namedItem(key) as HTMLInputElement
+     input.value=access[key]
+   }
+   setFilled(true)
+   const submit=form.querySelector<HTMLButtonElement>('button.primary')
+   submit?.focus({preventScroll:true})
+   form.scrollIntoView({block:'nearest'})
+ }
+ if(!user.username)return <main className={access?'accessPage':'login'}>
+ <div className={access?'accessShell':'stack'}>
+ {!access&&brand}
+ <form ref={loginForm} className="panel" onInput={()=>setFilled(false)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);login(String(f.get('username')),String(f.get('password')))}}>
+ {access&&brand}
+ <div><h1>{user.harbor?'Pilot sign in':'Sign in'}</h1>
+ {access&&<p className="loginHint">{filled?'Demo account ready. Select Sign in to continue.':'Enter your credentials to open your workspace.'}</p>}</div>
  {user.harbor?<><small>Harbor Checkout · PostgreSQL pilot</small><label>Username<select name="username" autoComplete="username" value={loginUser} onChange={e=>setLoginUser(e.target.value)}>{harborUsers.map(u=><option key={u}>{u}</option>)}</select></label></>:<label>Username<input required name="username" autoComplete="username"/></label>}<label>Password<input name="password" type="password" required autoComplete="current-password"/></label><button className="primary" disabled={busy}>Sign in</button>
  {user.harbor&&<details className="harborHelp"><summary>Find my pilot password</summary><p>Open Pilot-Logins.cmd in AI-SupportOps-Platform and select your account, or run this command from the project folder.</p><code>.\Pilot.ps1 -Action Credentials -Account {loginUser}</code></details>}
- {localBuild&&user.demo&&<button type="button" onClick={()=>login('support','local-demo')}>Open local demo</button>}</form>{notice}</main>
+ {localBuild&&user.demo&&<button type="button" onClick={()=>login('support','local-demo')}>Open local demo</button>}</form>
+ {access&&<DemoAccess account={access} fill={fillDemo}/>}
+ </div>{notice}</main>
  return <div className={'app '+(collapsed?'collapsed ':'')+(mobile?'mobileOpen':'')}>
  <header><button className="icon mobileOnly" aria-label="Open navigation" onClick={()=>setMobile(!mobile)}><Menu/></button>{brand}
- <div className="breadcrumb"><span>{user.org}</span><ChevronRight/><button className="bare" onClick={()=>setModal('projects')}>{view?.project.name||'Select project'}<ChevronDown/></button><ChevronRight/><span>{number?'INC-'+number:names[page]||page}</span></div>
+ <div className="breadcrumb"><span>{user.org}</span><ChevronRight/>{user.evaluator?<strong>{view?.project.name}</strong>:<button className="bare" onClick={()=>setModal('projects')}>{view?.project.name||'Select project'}<ChevronDown/></button>}<ChevronRight/><span>{number?'INC-'+number:names[page]||page}</span></div>
  <div className="actions push">{user.demo&&<span className="demoLabel"><ShieldCheck size={15}/>Demo</span>}<button className="icon help" aria-label="Workflow help" onClick={()=>setModal('help')}><CircleHelp/></button>
  <button className="account bare" aria-label="Account menu" onClick={()=>setModal('account')}><Avatar name={user.username}/><span>{pretty(user.username)}</span><ChevronDown/></button></div></header>
  <nav className="side"><div className="project"><span className="projectMark">{view?.project.name.charAt(0)||'S'}</span><div><strong>{view?.project.name||'Workspace'}</strong><small>{view?.project.services.length||0} services</small></div></div>
- <div className="rail"><button className="switchProject" onClick={()=>{setMobile(false);setModal('projects')}}><ChevronDown/><span>Switch project</span></button>{routes.map(([name,Icon],i)=><div key={name}>{[0,3,7].includes(i)&&<div className="railLabel">{i===0?'Workspace':i===3?'Delivery':'Insights'}</div>}
+ <div className="rail">{!user.evaluator&&<button className="switchProject" onClick={()=>{setMobile(false);setModal('projects')}}><ChevronDown/><span>Switch project</span></button>}{routes.filter(([name])=>!user.evaluator||name!=='Settings').map(([name,Icon],i)=><div key={name}>{[0,3,7].includes(i)&&<div className="railLabel">{i===0?'Workspace':i===3?'Delivery':'Insights'}</div>}
  <button title={names[name]||name} className={(page===name?'current ':'')+(name==='Settings'?'settingsLink':'')} onClick={()=>go(name)}><Icon/><span>{names[name]||name}</span>{name==='Approvals'&&!!view?.project.tickets.filter(review).length&&<b>{view.project.tickets.filter(review).length}</b>}</button></div>)}</div>
  <button className="collapse" onClick={()=>collapse(!collapsed)} title="Toggle sidebar"><PanelLeft/><span>Collapse sidebar</span></button></nav>
  {mobile&&<button className="scrim" aria-label="Close navigation" onClick={()=>setMobile(false)}/>}
  <main className="workspace">{view?.project.paused&&<div className="notice warn">Project automation is paused. Manual support remains available.</div>}
+ {user.evaluator&&<div className="notice previewNotice" role="status"><ShieldCheck size={18}/>You're using a restricted demonstration account. Explore the platform using sample data.</div>}
+ {user.evaluator&&!view?<p>{error?'Could not load the sample workspace.':'Opening sample workspace…'}</p>:<>
  {props&&view?.harbor&&(page==='Tickets'||t)&&<Harbor {...props} t={t} switchTo={switchTo}/>}
  {props&&view?(t?<TicketDetail {...props} key={t.id+'-'+user.username} t={t}/>:page==='Tickets'?<Tickets {...props} key={filter+id} initial={filter} refresh={()=>refresh()} create={()=>setModal('ticket')}/>:<ProjectPage {...props} key={page} page={page} filter={f=>{go('Tickets');setFilter(f)}}/>):<div className="panel">{id?'Loading project…':'No assigned projects.'}<button onClick={()=>setModal('projects')}>Projects</button></div>}
+ </>}
  </main>
  {modal==='ticket'&&props&&<NewTicket {...props} close={()=>setModal('')}/>}
  {modal==='projects'&&<Dialog title="Projects" close={()=>setModal('')}>{projects.map(p=><button className="compact" key={p.id} onClick={()=>{changeProject(p.id);refresh(p.id)}}><span>{p.name}<small>{p.id}</small></span><ChevronRight/></button>)}

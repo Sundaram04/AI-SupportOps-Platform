@@ -27,5 +27,7 @@ services:
         value: AI SupportOps
       - key: SUPPORT_DEMO
         value: "false"
+      - key: SUPPORT_EVALUATOR_ENABLED
+        value: "true"
       - key: ALLOW_LIVE_RELEASES
         value: "false"

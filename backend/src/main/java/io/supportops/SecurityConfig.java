@@ -1,6 +1,10 @@
 package io.supportops;
 
 import java.util.*;
+import org.springframework.boot.sql.init.dependency.DependsOnDatabaseInitialization;
+import org.springframework.core.env.Environment;
+import org.springframework.http.HttpMethod;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.context.annotation.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -23,6 +27,7 @@ class SecurityConfig {
     @Value("${support.harbor:false}") boolean harbor;
     @Value("${support.org}") String org;
     @Value("${support.accounts}") String accounts;
+    private EvaluatorAccount evaluator;
 
     static final List<String> ROLES = List.of("ADMIN","SUPPORT","REQUESTER","TESTER","RELEASE","AUDITOR");
     final Map<String,String> roles = new LinkedHashMap<>();
@@ -45,7 +50,8 @@ class SecurityConfig {
     }
 
     @Bean
-    UserDetailsService users(@Value("${server.address}") String address, @Value("${support.live}") boolean live,
+    @DependsOnDatabaseInitialization
+    UserDetailsService users(JdbcTemplate db,Environment env,@Value("${server.address}") String address, @Value("${support.live}") boolean live,
                              @Value("${support.bridge}") String bridge, @Value("${support.repo-allow}") String repos) {
         if (harbor && (!"127.0.0.1".equals(address) || demo || live || !bridge.isBlank() || !repos.isBlank()))
             throw new IllegalStateException("Harbor requires a loopback-only pilot.");
@@ -55,14 +61,20 @@ class SecurityConfig {
                 throw new IllegalStateException("Demo requires loopback and disabled external infrastructure.");
             for (String role : ROLES) {
                 String name = role.toLowerCase(Locale.ROOT);
-                users.createUser(User.withUsername(name).password("{noop}local-demo").roles(role).build());
+                users.createUser(User.withUsername(name).password("{noop}local-demo").authorities("ROLE_"+role,"WORKSPACE").build());
                 roles.put(name,role);
             }
         } else {
             parseAccounts(accounts,false,fields->{
-                users.createUser(User.withUsername(fields[0]).password("{bcrypt}"+fields[2]).roles(fields[1]).build());
+                users.createUser(User.withUsername(fields[0]).password("{bcrypt}"+fields[2]).authorities("ROLE_"+fields[1],"WORKSPACE").build());
                 roles.put(fields[0],fields[1]);
             });
+        }
+        if(env.matchesProfiles("prod") && env.getProperty("support.evaluator.enabled",Boolean.class,false)){
+            if(roles.containsKey(EvaluatorAccount.NAME))throw new IllegalStateException("The evaluator login name is reserved.");
+            evaluator=new EvaluatorAccount(db);
+            // Keep this identity out of the assignable project membership directory.
+            return username -> EvaluatorAccount.NAME.equals(username) ? evaluator.user() : users.loadUserByUsername(username);
         }
         return users;
     }
@@ -75,7 +87,8 @@ class SecurityConfig {
         }
         return http.csrf(c->c.ignoringRequestMatchers("/api/inbound/*"))
             .authorizeHttpRequests(r->r.requestMatchers("/healthz","/api/session","/api/login","/api/inbound/*").permitAll()
-                .requestMatchers("/api/**").authenticated().anyRequest().permitAll())
+                .requestMatchers(HttpMethod.GET,"/api/evaluator").hasAuthority("EVALUATOR")
+                .requestMatchers("/api/**").hasAuthority("WORKSPACE").anyRequest().permitAll())
             .formLogin(f->f.loginProcessingUrl("/api/login")
                 .successHandler((req,res,auth)->res.setStatus(204))
                 .failureHandler((req,res,e)->res.sendError(401)))
@@ -105,10 +118,25 @@ class SecurityConfig {
         }
     }
 
+    @GetMapping("/api/evaluator")
+    Map<String,Object> preview() {
+        return EvaluatorWorkspace.view();
+    }
+
     @GetMapping("/api/session")
     Map<String,Object> session(Authentication auth, CsrfToken csrf) {
         String user = auth==null?"":auth.getName();
-        return Map.of("username",user,"role",roles.getOrDefault(user,""),"demo",demo,"org",org,
-                "harbor",harbor,"csrf",csrf.getToken(),"accounts",demo || "ADMIN".equals(roles.get(user)) ? roles : Map.of());
+        boolean preview=evaluator!=null && EvaluatorAccount.NAME.equals(user);
+        var result=new LinkedHashMap<String,Object>();
+        result.put("username",user);
+        result.put("role",preview?"AUDITOR":roles.getOrDefault(user,""));
+        result.put("evaluator",preview);
+        result.put("demo",demo);
+        result.put("org",preview?"SupportOps":org);
+        result.put("harbor",harbor);
+        result.put("csrf",csrf.getToken());
+        result.put("accounts",demo || "ADMIN".equals(roles.get(user)) ? roles : Map.of());
+        if(auth==null && evaluator!=null)result.put("demoAccess",evaluator.publicLogin());
+        return result;
     }
 }

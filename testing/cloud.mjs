@@ -7,9 +7,10 @@ import {randomBytes} from 'node:crypto'
 import {setTimeout as sleep} from 'node:timers/promises'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
+import {checkEvaluator} from './evaluator.mjs'
 
 const id='supportops-proof-'+randomBytes(6).toString('hex')
-const image='ai-supportops:render-verify', database='postgres:17.9-bookworm'
+const image=process.env.SUPPORTOPS_EVALUATOR_TEST==='1'?'ai-supportops:evaluator-verify':'ai-supportops:render-verify', database='postgres:17.9-bookworm'
 const testDir=mkdtempSync(join(tmpdir(),id)), trust=join(testDir,'trusted.jks')
 const env={...process.env}
 for(const name of Object.keys(env))if(/^(PG|DB_|GEMINI|GOOGLE_|SUPPORT_|SPRING_|OPS_|JAVA_TOOL_OPTIONS|_JAVA_OPTIONS)/i.test(name))delete env[name]
@@ -78,7 +79,7 @@ try{
   stage='production container startup'
   app=docker('create','--pull=never','--network',id,'--name',id+'-app','--memory','512m','--cpus','1',
     '-p','127.0.0.1::10123','-e','PORT=10123','-e','DB_USER=app_owner','-e','DB_URL=jdbc:postgresql://pgtest:5432/test',
-    '-e','DB_PASSWORD','-e','SUPPORT_ACCOUNTS','-e','SUPPORT_MODEL=none',
+    '-e','DB_PASSWORD','-e','SUPPORT_ACCOUNTS','-e','SUPPORT_MODEL=none','-e','SUPPORT_EVALUATOR_ENABLED=true',
     '-e','JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/tmp/trusted.jks -Djavax.net.ssl.trustStoreType=JKS',image)
   docker('cp',trust,app+':/tmp/trusted.jks')
   docker('start',app)
@@ -86,6 +87,8 @@ try{
   assert.equal(docker('inspect','-f','{{.Config.User}}',app),'10001:10001')
   assert.equal(sql('SELECT count(*) FROM flyway_schema_history WHERE success AND version=\'1\''),'1')
   assert.equal(sql('SELECT environment FROM instance_mode'),'connected')
+  assert.equal(sql("SELECT count(*) FROM flyway_schema_history WHERE success AND version='2'"),'1')
+  assert.equal(sql("SELECT count(*) FROM evaluator_account WHERE username='evaluator' AND account_role='AUDITOR' AND password_hash LIKE '$2a$12$%'"),'1')
   assert.equal(sql('SELECT count(*) FROM workspaces'),'0')
   assert.equal(sql("SELECT count(*)>0 AND bool_and(ssl AND usename='app_owner') FROM pg_stat_ssl JOIN pg_stat_activity USING(pid) WHERE datname='test' AND client_addr IS NOT NULL"),'t')
   assert.equal(sql("SELECT NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole FROM pg_roles WHERE rolname='app_owner'"),'t')
@@ -140,11 +143,17 @@ try{
   await page.close()
   const before=sql('SELECT count(*) FROM activity')
   assert.ok(Number(before)>=4)
+  stage='restricted evaluator access'
+  await checkEvaluator(browser,url,project)
+  assert.equal(sql('SELECT count(*) FROM activity'),before)
+  assert.equal(sql('SELECT count(*) FROM workspaces'),'1')
   console.log('PASS Chromium login, project and ticket creation, local playbook advice and reload')
   stage='restart'
   docker('restart','-t','10',app)
   url=await ready()
-  assert.equal(sql('SELECT count(*) FROM flyway_schema_history WHERE success'),'1')
+  assert.equal(sql('SELECT count(*) FROM flyway_schema_history WHERE success'),'2')
+  const rotated=await (await fetch(url+'/api/session')).json()
+  assert.ok(rotated.demoAccess.password!==session.demoAccess.password)
   assert.equal(sql('SELECT count(*) FROM activity'),before)
   const after=await signIn(url)
   await after.getByText('Synthetic test cart',{exact:true}).first().waitFor()

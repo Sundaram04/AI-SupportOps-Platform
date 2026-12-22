@@ -1,4 +1,5 @@
-export type Session={harbor:boolean;username:string;role:string;accounts:Record<string,string>;demo:boolean;csrf:string;org:string}
+export type DemoLogin={username:string;password:string}
+export type Session={harbor:boolean;username:string;role:string;accounts:Record<string,string>;demo:boolean;csrf:string;org:string;evaluator:boolean;demoAccess?:DemoLogin}
 export type Service={name:string;category:string;provider:string;team:string;channel:string;backup:string;backupChannel:string;ackMinutes:number;verified:boolean;repo:string;branch:string;revision:string;release:string;signal:string;alert:string;alertAt:number;observedAt:number;syncedAt:number;syncStatus:string;indexed:number}
 export type Attempt={number:number;author:string;kind:string;action:string;diff:string;test:string;risk:string;rollback:string;digest:string;model:string;outcome:string;createdAt:number;devApprover:string;prodApprover:string;source:string}
 export type Run={id:string;state:string;stage:string;detail:string;artifact:string;attempt:number;started:number;ended:number;actor:string}

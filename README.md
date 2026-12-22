@@ -8,15 +8,17 @@ AI SupportOps helps teams investigate incidents across public cloud, private clo
 
 [Launch SupportOps](https://ai-supportops-platform.onrender.com/) · [Open Harbor Checkout](https://ai-supportops-platform.onrender.com/?project=8b743cb6-642) · [Check service health](https://ai-supportops-platform.onrender.com/healthz)
 
-**Sign-in required.** The hosted pilot uses individual accounts. Local demo logins work only on your machine. If you don't have an account, [preview the screens below](#workflow-preview) or [try all six roles locally](#start-on-windows). The first visit after idle time can take a minute or more while [Render wakes the service](https://render.com/docs/free).
+**Recruiters and evaluators can explore without registering.** On the [sign-in page](https://ai-supportops-platform.onrender.com/), select **Explore Demo Account** to fill both fields, then select **Sign in**. The card also lets you reveal or copy the current demo password. The first visit after idle time can take a minute or more while [Render wakes the service](https://render.com/docs/free).
 
 ### Try the Harbor Checkout incident
 
-1. Sign in to **Harbor Checkout - Cloud Demo** and open **Tickets → INC-1042**.
-2. In **Details**, investigate why the DEV checkout gateway returns HTTP 503. Its readiness check points to `/obsolete`, which returns 404, while `/readyz` returns 200.
-3. Open **Solution** to review the saved Gemini advice, test plan, risks and rollback steps. Use **History** to follow the ticket activity.
+1. In **Overview**, select **Checkout returns 503 after a release** (INC-1042).
+2. Review the proposed readiness change in **Solution**. The gateway checks `/obsolete` instead of the healthy `/readyz` endpoint.
+3. Open **Runs** for the sample DEV result, **Approvals** for the release review and **Knowledge base** for an example of a verified fix.
 
-The hosted pilot uses Gemini through Spring AI and stores tickets and responses in Neon PostgreSQL. Use synthetic data only. Repository scanning, external pipeline execution and live releases are disabled on this deployment.
+The evaluator account opens a **read-only sample workspace**. All proposals and runs there are illustrative. Visitors cannot access operator projects, submit tickets, invoke Gemini or approve changes. [Try all six roles locally](#start-on-windows) for the interactive workflow.
+
+Named operators with project access can open **Harbor Checkout - Cloud Demo** separately and review the saved Gemini response under **Tickets → INC-1042 → Solution**. That project uses Spring AI and Neon PostgreSQL. Use synthetic data only. Repository scanning, external pipeline execution and live releases are disabled on this deployment.
 
 ## Workflow preview
 
@@ -34,7 +36,8 @@ Spring Boot on Java 21 serves the React and TypeScript UI and API from one Docke
 
 | Environment | Access | What you can try |
 | --- | --- | --- |
-| [Hosted pilot](https://ai-supportops-platform.onrender.com/) | Named cloud account | Ticket intake, Gemini advice, saved history and PostgreSQL persistence |
+| [Evaluator demo](https://ai-supportops-platform.onrender.com/) | Public demo login on the sign-in page | Review sample tickets, proposed changes, simulated test results, escalation and reporting |
+| [Hosted operator workspace](https://ai-supportops-platform.onrender.com/) | Named cloud account | Ticket intake, Gemini advice, saved history and PostgreSQL persistence |
 | [Local H2 demo](#start-on-windows) | Six built-in roles on port 8092 | Full approval workflow with local playbooks, isolated DEV checks and simulated release and rollback. No API key required. |
 | [Local Harbor Checkout](PILOT.md) | Six password-protected accounts on port 8096 | Separate PostgreSQL database, optional Gemini calls and a simulated checkout service |
 

@@ -1,0 +1,49 @@
+.accessPage{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(18px,5vw,64px) 24px}
+.accessShell{width:min(894px,100%);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 32px #1c44640a}
+.accessShell form.panel{margin:0;padding:32px clamp(22px,3vw,40px);border:none;box-shadow:none;gap:20px;justify-content:center}
+.accessShell .brand{font-size:22px;letter-spacing:-.65px;gap:10px;margin-bottom:12px}
+.accessShell .brand img{width:33px;height:33px}
+.accessShell h1{font-weight:650;font-size:28px;letter-spacing:-.9px}
+.accessShell .loginHint,.demoAccess p{color:#516781;line-height:1.55;margin:6px 0 0}
+.accessShell label{font-size:14px;gap:7px}
+.accessShell input{height:44px;border-radius:7px;padding:8px 12px;font-size:16px}
+.accessShell input:focus{outline-offset:1px;outline-width:1px;border-color:#0078d4}
+.accessShell button.primary,.demoAccess .explore{min-height:44px;border-radius:7px;font-weight:600;font-size:15px}
+.accessShell button.primary{margin-top:3px;background:#006fc6}
+.accessShell button.primary:hover{background:#005ea9}
+.demoAccess{display:flex;flex-direction:column;justify-content:center;min-width:0;background:#eff7ff;border:1px solid #d5e8fb;border-radius:12px;padding:30px clamp(22px,2.4vw,34px)}
+.accessBadge,.accessNote,.previewNotice{display:flex;align-items:center;gap:7px}
+.accessBadge{align-self:flex-start;font-size:12px;font-weight:650;color:#065aa2;border-radius:20px;padding:4px 10px;background:#dceeff}
+.demoAccess h2{font-size:23px;line-height:1.25;letter-spacing:-.65px;font-weight:650;margin-top:15px}
+.demoCredentials{border:1px solid #ccdff2;background:#fff;border-radius:9px;margin:20px 0 16px}
+.demoCredentials>div{display:block;padding:10px 10px 6px 16px}
+.demoCredentials>div+div{border-top:1px solid #dfebf7}
+.demoCredentials dt{font-size:12px;font-weight:550;color:#526881}
+.demoCredentials dd{display:flex;align-items:center;gap:3px;text-align:left}
+.demoCredentials code{margin-right:auto;min-width:0;overflow-wrap:anywhere;font:600 14px/1.45 Consolas,monospace;color:var(--ink);background:none;padding:0;user-select:all;white-space:normal}
+.demoAccess .icon{color:#2d5d87;min-width:34px;min-height:34px}
+.demoAccess .icon:hover{background:#e8f3ff;color:#005eae}
+.demoAccess .explore{background:white;color:#005fac;border-color:#70ade3;gap:10px}
+.demoAccess .explore:hover{background:#e2f1ff;border-color:var(--accent)}
+.accessNote{justify-content:center;margin-top:12px;font-size:12.5px;color:#456383}
+.accessNote svg,.previewNotice svg{flex:none}
+.previewNotice{gap:10px}
+@media(max-width:780px){
+ .accessPage{padding:18px 12px}
+ .accessShell{grid-template-columns:minmax(0,1fr);max-width:464px;gap:6px;padding:8px;border-radius:14px}
+ .accessShell form.panel{padding:16px 16px 20px;gap:14px}
+ .accessShell .brand{margin:0;font-size:20px}
+ .accessShell .brand img{width:29px;height:29px}
+ .accessShell h1{font-size:24px}
+ .loginHint{font-size:13px}
+ .demoAccess{padding:20px 16px 16px}
+ .demoAccess h2{font-size:21px;margin-top:12px}
+ .demoCredentials{margin:14px 0}
+ .demoCredentials>div{padding:8px 6px 5px 12px}
+ .demoAccess .icon{width:39px;height:39px}
+ .accessNote{font-size:12px}
+}
+@media(max-width:385px){
+ .demoCredentials code{font-size:12px}
+ .demoAccess .explore{font-size:14px}
+}

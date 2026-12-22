@@ -1,6 +1,6 @@
 # AI SupportOps on Render and Neon
 
-This is a public HTTPS pilot for synthetic cases. It runs one connected application with named logins. Do not connect customer systems, the existing local pilot database or either reference repository. Review the [initial audit](DEPLOYMENT-AUDIT.md) and [production checklist](PRODUCTION-READINESS.md).
+This public HTTPS pilot supports named operators and an isolated evaluator preview. Do not connect customer systems, the existing local pilot database or either reference repository. Review the [initial audit](DEPLOYMENT-AUDIT.md) and [production checklist](PRODUCTION-READINESS.md).
 
 ## Architecture
 
@@ -49,7 +49,7 @@ The cloud test uses a non-superuser owner of a temporary TLS database, two synth
 1. Select an approved free organization and a new project and database for this application. Match the Render region when available. Never point this at an existing pilot, a populated schema or a shared database. Keep a record of the project and branch identifiers without passwords.
 2. In Connect, switch off pooled connections. Use the direct hostname with port 5432, database name and a dedicated role scoped to this database. It must own the new schema or have permission to create objects there. Do not use a shared administrator. Grant access to this application only.
 3. In Render set `DB_URL` to a JDBC base URL shaped like `jdbc:postgresql://HOST:5432/DATABASE`. Do not paste a provider URI, query string, user or password into this value. Supply `DB_USER` and `DB_PASSWORD` separately. The app enforces [PGJDBC verify-full](https://jdbc.postgresql.org/documentation/ssl/) with JVM trust roots, and Hikari uses zero minimum idle and at most four connections.
-4. Flyway applies V1 at first startup. It refuses a populated schema without migration history. Never use clean, force a baseline or edit an applied migration. Add a new, backward-compatible numbered SQL file under `backend/src/main/resources/db/migration`. Test a restore on a separate branch before any schema change. Runtime and migration use the same restricted database owner in this pilot. Separate their permissions before real production use.
+4. Flyway applies V1 for workspaces and V2 for the isolated evaluator account. An existing V1 database receives only the new table. Flyway refuses a populated schema without migration history. Never use clean, force a baseline or edit an applied migration. Add a new, backward-compatible numbered SQL file under `backend/src/main/resources/db/migration`. Test a restore on a separate branch before any schema change. Runtime and migration use the same restricted database owner in this pilot. Separate their permissions before real production use.
 5. Verify the Flyway history, connected marker and encrypted database connections in the Neon SQL editor. These queries do not read ticket contents. Web sessions are in JVM memory.
 
 ```sql
@@ -73,8 +73,19 @@ Authorize the GitHub app for **Sundaram04/AI-SupportOps-Platform** only. From th
 | GEMINI_MODEL | `gemini-3.5-flash-lite`. Confirm availability in the selected project. |
 | PORT | Assigned by Render. Defaults to 10000 locally. Bind address is 0.0.0.0 inside the container. |
 | SUPPORT_DEMO and ALLOW_LIVE_RELEASES | Both false. The production guard also forbids Harbor mode, event keys, repo allowlists and operations bridge settings. |
+| SUPPORT_EVALUATOR_ENABLED | The Render Blueprint opts in with `true`. Otherwise off by default. Only the production profile can create this preview. Reserve the username `evaluator` and keep it out of SUPPORT_ACCOUNTS. |
 
 Use the private environment fields for all `sync: false` values. Set them before the initial deploy. No secrets go in Git, Docker arguments, build logs or Vite variables. Never log the environment. Review any Dockerfile change before approving it. Use independent roles ADMIN, SUPPORT, REQUESTER, TESTER, RELEASE and AUDITOR as needed. Account creation is operator-managed. Enter the complete bcrypt strings including dollar signs. Duplicate usernames, malformed hashes, cost below 12 and a missing administrator stop production startup before migrations. Changes require a restart. Login processing has a shared single-instance limit of 40 requests per minute. For broader use add trusted edge rate limiting and an identity provider.
+
+## Evaluator access
+
+The evaluator preview is independent of the loopback demo. On the hosted login page, select **Explore Demo Account**, then **Sign in**. The first click fills the ordinary form. Authentication still requires Spring Security, a valid CSRF token and the current password. Each browser gets its own session.
+
+On each enabled startup the single instance generates a new public password and stores a cost-12 bcrypt hash in `evaluator_account`. The display value stays in server memory and is returned only in the anonymous session response. Anyone can retrieve it from the sign-in card. Never use it for any other account. After a restart, reload an old sign-in page to get the new value.
+
+The evaluator has the AUDITOR role and can read only the synthetic preview at `GET /api/evaluator`. It has no workspace authority, membership or access to operator tickets, repository data, model calls or pipeline jobs. The sample incidents are built from fixed examples. Preview changes are never written to PostgreSQL. The existing global login limit applies to evaluator and operator sign-ins together.
+
+To turn the preview off, set `SUPPORT_EVALUATOR_ENABLED` to `false` in the Blueprint and redeploy. Startup then skips the evaluator login entirely. Keep V2 in place. Never enable `SUPPORT_DEMO` in production.
 
 ## Live acceptance
 
