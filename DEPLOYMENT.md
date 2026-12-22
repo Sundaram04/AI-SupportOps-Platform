@@ -14,7 +14,9 @@ flowchart LR
   App -->|approved project evidence over HTTPS| AI[Gemini API]
 ```
 
-The Docker build runs npm ci, TypeScript, Vite cloud mode and Maven package including tests. The final non-root JRE runs the prod profile. API calls use the same origin and the UI uses `?project=...` for workspace selection. Reloading the page returns to the workspace, not a specific tab or unsaved edit. Keep one instance. Sessions are in memory, workers are per process, and updates lock one project row. Do not add replicas or a second worker.
+The Docker build runs npm ci, TypeScript, Vite cloud mode and Maven package including tests. The final non-root JRE runs the prod profile. API calls use the same origin and the UI uses `?project=...` for workspace selection. Reloading the page returns to the workspace. Tabs and unsaved edits reset. Keep one instance. Sessions are in memory, workers are per process, and updates lock one project row. Do not add replicas or a second worker.
+
+All three base images are pinned by digest. Review upstream Node, Maven and Eclipse Temurin security releases, update the corresponding digest with its tag and repeat the build and tests below before publishing an update.
 
 ## Local development and verification
 
@@ -33,10 +35,14 @@ docker build -t ai-supportops:render-verify .
 Set-Location testing
 npm.cmd ci
 npx.cmd playwright install chromium
+npm.cmd run test:demo
+npm.cmd test
 node.exe cloud.mjs
 ```
 
-The cloud test requires Docker Desktop on the local Linux engine, the cached postgres:17.9-bookworm image and a JDK on PATH. It uses its own disposable database, synthetic identity, temporary certificate and a loopback port. It disables Gemini. Check the [broader test guide](testing/README.md) for isolated browser workflows. A passing local fixture is not evidence of a live model request or remote deployment.
+The Windows harness requires Docker Desktop on the local Linux engine, the cached `postgres:17.9-bookworm` image and JDK 21 on PATH. The demo launcher provides a disposable API on a random loopback port for the frontend tests. Calling `npm test` directly in frontend expects an already running demo on port 8092. Run these suites in a disposable copy because they regenerate files in testing/reports.
+
+The cloud test uses a non-superuser owner of a temporary TLS database, two synthetic identities, a temporary certificate and a loopback port. It checks the production image, login and project isolation, blocked inbound events, persistence across restart, and a database outage. It disables Gemini. The [broader test suite](testing/README.md) uses a local response fixture unless explicitly run with an authorized live key. Record live model and public deployment results separately.
 
 ## Neon
 
@@ -44,7 +50,7 @@ The cloud test requires Docker Desktop on the local Linux engine, the cached pos
 2. In Connect, switch off pooled connections. Use the direct hostname with port 5432, database name and a dedicated role scoped to this database. It must own the new schema or have permission to create objects there. Do not use a shared administrator. Grant access to this application only.
 3. In Render set `DB_URL` to a JDBC base URL shaped like `jdbc:postgresql://HOST:5432/DATABASE`. Do not paste a provider URI, query string, user or password into this value. Supply `DB_USER` and `DB_PASSWORD` separately. The app enforces [PGJDBC verify-full](https://jdbc.postgresql.org/documentation/ssl/) with JVM trust roots, and Hikari uses zero minimum idle and at most four connections.
 4. Flyway applies V1 at first startup. It refuses a populated schema without migration history. Never use clean, force a baseline or edit an applied migration. Add a new, backward-compatible numbered SQL file under `backend/src/main/resources/db/migration`. Test a restore on a separate branch before any schema change. Runtime and migration use the same restricted database owner in this pilot. Separate their permissions before real production use.
-5. Verify the Flyway history, connected marker and encrypted sessions in the Neon SQL editor. These queries do not read ticket contents.
+5. Verify the Flyway history, connected marker and encrypted database connections in the Neon SQL editor. These queries do not read ticket contents. Web sessions are in JVM memory.
 
 ```sql
 SELECT version, success FROM flyway_schema_history ORDER BY installed_rank;
@@ -68,7 +74,7 @@ Authorize the GitHub app for **Sundaram04/AI-SupportOps-Platform** only. From th
 | PORT | Assigned by Render. Defaults to 10000 locally. Bind address is 0.0.0.0 inside the container. |
 | SUPPORT_DEMO and ALLOW_LIVE_RELEASES | Both false. The production guard also forbids Harbor mode, event keys, repo allowlists and operations bridge settings. |
 
-Use the private environment fields for all `sync: false` values. Set them before the initial deploy. No secrets go in Git, Docker arguments, build logs or Vite variables. Never log the environment. Review any Dockerfile change before approving it. Use independent roles ADMIN, SUPPORT, REQUESTER, TESTER, RELEASE and AUDITOR as needed. Account creation is operator-managed. Changes require a restart. Login processing has a shared single-instance limit of 40 requests per minute. For broader use add trusted edge rate limiting and an identity provider.
+Use the private environment fields for all `sync: false` values. Set them before the initial deploy. No secrets go in Git, Docker arguments, build logs or Vite variables. Never log the environment. Review any Dockerfile change before approving it. Use independent roles ADMIN, SUPPORT, REQUESTER, TESTER, RELEASE and AUDITOR as needed. Account creation is operator-managed. Enter the complete bcrypt strings including dollar signs. Duplicate usernames, malformed hashes, cost below 12 and a missing administrator stop production startup before migrations. Changes require a restart. Login processing has a shared single-instance limit of 40 requests per minute. For broader use add trusted edge rate limiting and an identity provider.
 
 ## Live acceptance
 

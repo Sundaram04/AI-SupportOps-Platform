@@ -34,3 +34,13 @@ Target incremental cost is $0 within allowances. [Render Free](https://render.co
 3. Exercise the build, existing tests, isolated PostgreSQL initialization and restart, authorization, response redaction, browser and artifact checks. Test Gemini only with authorized credentials.
 4. After the GitHub push is approved, connect the exact tested revision, provision a free database and configure runtime secrets through the providers. Never copy local pilot data.
 5. Monitor the first deploy and verify HTTPS, database writes across restart, authenticated UI/API, a synthetic AI response and the absence of live operations. Record actual evidence separately from planned checks.
+
+## Follow-up review of local revision `f32e0ad`
+
+GitHub main is still at `b102e32`. The three local commits implement the initial plan. This review found these remaining issues before publication.
+
+- Connected login parsing currently checks only the hash length and prefix. Malformed, duplicated or weak account definitions can reach database initialization or leave the operator unable to sign in. Validate the production account list before migration and test the failure cases without printing hashes.
+- The production image uses moving base tags. Record the actual image digests used by the verified build. Repeat the build and acceptance suite when refreshing them.
+- The production test currently uses PostgreSQL's administrative role. Repeat it with a dedicated non-superuser database owner. Verify that unassigned users, inbound hooks and live operations are blocked in the prod profile itself.
+- The frontend workflow test expects an existing demo by default. Running it directly fails on a clean host. Use the isolated test launcher to create a disposable server and avoid pointing tests at existing records.
+- Neither an image build nor a disposable database proves remote connectivity. Verify the public service separately after the push, account sign-ins and runtime secret configuration.
